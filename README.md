@@ -24,16 +24,107 @@ It is a local academic project, not a production deployment. See [Limitations](#
 ## Architecture
 
 KnowledgeHub is a modular monolith: one FastAPI process whose modules each own one responsibility.
+Two pipelines share it: **ingestion** (admin uploads) and **question answering** (every signed-in user).
 
-```text
-React SPA / Streamlit ──Bearer JWT──> FastAPI (app/)
-                                        ├─ auth ──────────────> SQLite users.db
-                                        ├─ upload (admin) ────> parse → chunk → Qwen3 embed → ChromaDB
-                                        ├─ documents ─────────> list / delete files and vectors
-                                        └─ ask ─> guardrails → retrieve → generate (Groq)
-                                                  → citation check → claim verification
-                                                  → verified answer or safe abstention
+```mermaid
+flowchart TB
+    USER(["Admin / Employee"])
+
+    subgraph CLIENT["Client layer"]
+        direction LR
+        REACT["React + Vite SPA<br/>Ask Your Docs · Documents · Status"]
+        STREAM["Streamlit<br/>backup UI"]
+        REACT ~~~ STREAM
+    end
+
+    subgraph API["FastAPI service · app/main.py"]
+        direction LR
+        MW["Request ID +<br/>latency logging"]
+        AUTH["JWT auth + roles<br/>auth.py"]
+        GUARD["Input guardrails<br/>guardrails.py"]
+        MW --> AUTH --> GUARD
+    end
+
+    subgraph INGEST["Ingestion pipeline · admin only"]
+        direction LR
+        PARSE["Parse<br/>PDF · DOCX · TXT<br/>CSV · JSON · XLSX"] --> DUP["Duplicate check<br/>content hash"] --> CHUNK["Format-aware<br/>chunking"] --> INDEX["Embed + index"]
+    end
+
+    subgraph RAG["Question-answering pipeline"]
+        direction LR
+        RET["Retrieve<br/>top 10 · cosine"] --> CTX["Select context<br/>≤ 6 chunks · 14k chars"] --> GEN["Generate answer<br/>prompt v4 · [S#] citations"] --> CIT["Citation<br/>check"] --> VER["Claim verification<br/>fail-closed"]
+    end
+
+    subgraph STORE["Local storage · data/"]
+        direction LR
+        CHROMA[("ChromaDB<br/>2,560-d vectors")]
+        FILES[("Uploads · text<br/>chunks · hashes")]
+        USERS[("SQLite<br/>users.db")]
+        CHROMA ~~~ FILES ~~~ USERS
+    end
+
+    subgraph MODELS["Model providers"]
+        direction LR
+        OLLAMA["Ollama<br/>qwen3-embedding:4b"]
+        GROQ["Groq<br/>openai/gpt-oss-20b"]
+        OLLAMA ~~~ GROQ
+    end
+
+    USER --> CLIENT
+    CLIENT -- "REST · Bearer JWT" --> API
+    API -- "admin upload" --> INGEST
+    API -- "question" --> RAG
+    API -- "accounts" --> STORE
+    INGEST -- "chunks + vectors" --> STORE
+    RAG -- "similarity search" --> STORE
+    INGEST -- "embed" --> MODELS
+    RAG -- "embed · generate · verify" --> MODELS
+
+    classDef client fill:#e8f0fe,stroke:#4a6fd1,color:#0b1a3a
+    classDef api fill:#fff4d6,stroke:#d9a400,color:#3a2a00
+    classDef pipe fill:#e9f7ef,stroke:#2e9e5b,color:#0d2e1b
+    classDef store fill:#f3e8fd,stroke:#8a4fd1,color:#2a0f45
+    classDef model fill:#fde8e8,stroke:#d14f4f,color:#450f0f
+    class REACT,STREAM client
+    class MW,AUTH,GUARD api
+    class PARSE,DUP,CHUNK,INDEX,RET,CTX,GEN,CIT,VER pipe
+    class CHROMA,FILES,USERS store
+    class OLLAMA,GROQ model
 ```
+
+### How a question is answered
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor U as User
+    participant UI as React UI
+    participant API as FastAPI
+    participant R as Retrieval
+    participant DB as ChromaDB
+    participant LLM as Groq
+    participant G as Grounding
+
+    U->>UI: Ask a question
+    UI->>API: POST /chat/ask (Bearer JWT)
+    API->>API: Verify token · input guardrails
+    API->>R: Retrieve evidence
+    R->>DB: Qwen3 query embedding · cosine top 10
+    DB-->>R: Candidate chunks
+    R-->>API: ≤ 6 chunks labelled S1…S6
+    API->>LLM: Prompt v4 with labelled evidence
+    LLM-->>API: Draft answer with [S#] citations
+    API->>G: Check citations · split into claims
+    G->>LLM: Verify each claim against its cited source
+    LLM-->>G: supported / contradicted / insufficient
+    G-->>API: Keep supported claims, remove the rest
+    API-->>UI: Answer + sources + claim verdicts + timings
+    UI-->>U: Cited answer with evidence panel
+```
+
+Structured records (CSV rows, JSON objects, spreadsheet rows) are checked deterministically by
+entity, field and value before the model verifier is used. If no claim survives, the user gets a safe
+abstention instead of an unverified answer. More detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ### Modules
 
