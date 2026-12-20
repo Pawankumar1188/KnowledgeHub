@@ -263,7 +263,7 @@ Historical prompt comparison (`reports/prompt_comparison.*`), measured on the ea
 
 | Metric | v3 control | v4 optimized |
 |---|---:|---:|
-| Answer correctness | 4/8 (0.500) | 5/8 (0.625) |
+| Answer correctness | 6/8 (0.750) | 7/8 (0.875) |
 | Citation validity | 8/8 (1.000) | 8/8 (1.000) |
 | Grounding-safe, including safe abstentions | 8/8 (1.000) | 8/8 (1.000) |
 | Abstention correctness | 5/8 (0.625) | 6/8 (0.750) |
