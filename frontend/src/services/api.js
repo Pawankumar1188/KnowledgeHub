@@ -1,8 +1,14 @@
+import { DEMO_MODE } from '../demo/demoMode'
+
 const BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '')
 export class ApiError extends Error {
   constructor(message, status, requestId, detail) { super(message); this.status = status; this.requestId = requestId; this.detail = detail }
 }
 export async function api(path, { token, timeout = 30000, ...options } = {}) {
+  if (DEMO_MODE) {
+    const { demoApi } = await import('../demo/demoApi')
+    return demoApi(path, options)
+  }
   const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), timeout)
   const headers = new Headers(options.headers || {})
   if (token) headers.set('Authorization', `Bearer ${token}`)
@@ -21,7 +27,12 @@ export async function api(path, { token, timeout = 30000, ...options } = {}) {
           : detail || `Request failed (${response.status}).`
       throw new ApiError(message, response.status, response.headers.get('X-Request-ID'), raw)
     }
-    if (payload === null) throw new ApiError('The service returned an invalid response.', response.status)
+    if (payload === null) {
+      // A static host answers /api routes with its HTML page when no backend is connected.
+      const html = (response.headers.get('content-type') || '').includes('text/html')
+      throw new ApiError(html ? 'No API is connected to this site. Run the FastAPI backend locally to sign in.'
+        : 'The service returned an invalid response.', response.status)
+    }
     return payload
   } catch (error) {
     if (error.name === 'AbortError') throw new ApiError('The request took too long. Please try again.')

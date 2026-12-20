@@ -48,3 +48,17 @@ npm run build
 ```
 
 The generated `dist/` and `node_modules/` directories are local build artifacts and are ignored by Git.
+
+## Demo mode (static hosting without the backend)
+
+Build with `VITE_DEMO_MODE=true` to publish a read-only preview, for example as a Render Static Site
+(root directory `frontend`, build command `npm ci && npm run build`, publish directory `dist`, and a
+rewrite of `/*` to `/index.html`). In demo mode:
+
+- the login page shows a single "Enter demo workspace" button; no account or API is needed;
+- API calls are answered by `src/demo/demoApi.js` with fictional sample documents and three scripted questions;
+- every workspace page shows a "Demo mode" banner, and uploading and deleting are disabled;
+- no timings or evaluation figures are shown, because nothing is measured.
+
+Without the flag the app is unchanged and talks to FastAPI. The demo data is a separate chunk that only
+demo builds load.

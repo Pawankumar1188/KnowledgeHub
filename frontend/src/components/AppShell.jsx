@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
-import { Activity, BookOpenText, Boxes, LayoutGrid, LogOut, Menu, MessageSquareText, X } from 'lucide-react'
+import { Activity, BookOpenText, Boxes, Info, LayoutGrid, LogOut, Menu, MessageSquareText, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { api } from '../services/api'
 import Brand from './Brand'
+import { DEMO_MODE } from '../demo/demoMode'
 
 export const NAVIGATION = [
   { name: 'Overview', path: '/app', icon: LayoutGrid },
@@ -17,6 +18,7 @@ export const NAVIGATION = [
 export function healthState(health, error) {
   if (error) return { tone: 'bad', label: 'API unreachable' }
   if (!health) return { tone: 'muted', label: 'Checking services…' }
+  if (health.demo) return { tone: 'muted', label: 'Demo · sample data' }
   return health.status === 'available' ? { tone: 'ok', label: 'Core services available' } : { tone: 'warn', label: 'Services degraded' }
 }
 
@@ -83,6 +85,12 @@ export default function AppShell() {
             <span className="avatar avatar-sm" title={user?.username}>{initial}</span>
           </div>
         </header>
+        {DEMO_MODE && (
+          <div className="demo-banner" role="note">
+            <Info size={16} />
+            <span><b>Demo mode.</b> Fictional sample documents and scripted answers; no backend is connected. Run KnowledgeHub locally to use your own documents.</span>
+          </div>
+        )}
         <Outlet context={{ health, healthError, checkedAt, checking, refreshHealth }} />
       </div>
     </div>

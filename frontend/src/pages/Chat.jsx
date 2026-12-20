@@ -4,6 +4,7 @@ import { useAuth } from '../context/AuthContext'
 import { api } from '../services/api'
 import EvidencePanel from '../components/EvidencePanel'
 import useCopyFeedback from '../lib/useCopyFeedback'
+import { DEMO_MODE, DEMO_SUGGESTIONS } from '../demo/demoMode'
 import { grounding } from '../lib/grounding'
 
 const suggestions = [
@@ -12,6 +13,7 @@ const suggestions = [
   ['Find a specific record or value', 'Look up a row, figure or field'],
 ]
 const MAX = 2000
+const SUGGESTIONS = DEMO_MODE ? DEMO_SUGGESTIONS : suggestions
 
 /** Renders answer text with [S1] / [S1, S2] citations as clickable highlighter chips and **bold** runs. */
 function AnswerText({ text, onCite, active }) {
@@ -116,7 +118,7 @@ export default function Chat() {
               <h2>What would you like to know?</h2>
               <p>Ask about information in your documents. Each answer is checked against the passages it cites.</p>
               <div className="suggest">
-                {suggestions.map(([q, hint], i) => (
+                {SUGGESTIONS.map(([q, hint], i) => (
                   <button key={q} onClick={() => send(q)} className="suggest-item rise" style={{ animationDelay: `${0.1 + i * 0.06}s` }}>
                     <b>{q}</b><small>{hint}</small><ArrowRight size={16} />
                   </button>

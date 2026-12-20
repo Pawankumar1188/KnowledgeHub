@@ -485,3 +485,9 @@ kbd { display: inline-grid; place-items: center; min-width: 20px; height: 20px; 
 /* Single-column grids: an explicit shrinkable track keeps long filenames from forcing overflow. */
 .doc-list, .quick, .svc-mini, .dash-side, .arch-side, .arch-pipes, .layers, .roles, .g-statuses,
 .ev-scroll, .ev-section, .claims, .skeleton-list, .auth-form, .side-nav, .side-bottom { grid-template-columns: minmax(0, 1fr); }
+
+/* Demo mode (VITE_DEMO_MODE=true builds only) */
+.demo-banner { display: flex; align-items: flex-start; gap: 10px; margin: 16px 28px 0; padding: 10px 14px; border-radius: 12px; background: var(--hl-soft); border: 1px solid var(--line-strong); color: var(--hl-ink); font-size: 13.5px; line-height: 1.45; }
+.demo-banner svg { flex: none; margin-top: 2px; }
+.auth-demo-note { margin: 2px 0 0; color: var(--text-3); font-size: 13.5px; line-height: 1.5; }
+@media (max-width: 720px) { .demo-banner { margin: 12px 16px 0; } }

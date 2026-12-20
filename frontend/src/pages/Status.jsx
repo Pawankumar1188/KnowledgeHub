@@ -17,7 +17,7 @@ export default function Status() {
 
   return (
     <main className="page">
-      <PageHeader eyebrow="Service health" title="System status" subtitle="A point-in-time view of configured service availability." action={<button onClick={refreshHealth} className="btn btn-ghost" disabled={checking}><RefreshCw size={16} className={checking ? 'spin' : ''} /> {checking ? 'Checking…' : 'Run check'}</button>} />
+      <PageHeader eyebrow="Service health" title="System status" subtitle={health?.demo ? 'Demo mode: the services the full deployment uses, shown with sample states.' : 'A point-in-time view of configured service availability.'} action={<button onClick={refreshHealth} className="btn btn-ghost" disabled={checking}><RefreshCw size={16} className={checking ? 'spin' : ''} /> {checking ? 'Checking…' : 'Run check'}</button>} />
 
       {healthError ? (
         <section className="status-hero tone-bad rise d1">
@@ -29,7 +29,7 @@ export default function Status() {
           <section className={`status-hero tone-${!health ? 'muted' : ok ? 'ok' : 'warn'} rise d1`}>
             <span className="status-orb">{!health ? <Activity size={26} /> : ok ? <Check size={28} /> : <Info size={26} />}</span>
             <div>
-              <h2>{!health ? 'Checking services…' : ok ? 'Core services available' : 'Service availability needs attention'}</h2>
+              <h2>{!health ? 'Checking services…' : health.demo ? 'Demo mode · sample service states' : ok ? 'Core services available' : 'Service availability needs attention'}</h2>
               <p>{health ? `${up} of ${rows.length} checks reporting available.` : 'Contacting the health endpoint.'} Availability does not measure answer accuracy or end-to-end quality.</p>
             </div>
             <span className="status-time">{checkedAt ? <>Last checked<b>{checkedAt.toLocaleTimeString()}</b></> : 'Pending'}</span>
