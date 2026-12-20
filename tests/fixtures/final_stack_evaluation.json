@@ -1,0 +1,54 @@
+{
+  "version": "final-stack-synthetic-v1",
+  "documents": [
+    {
+      "filename": "Employee_Handbook.pdf", "type": "pdf",
+      "text": "REMOTE WORK POLICY\nEmployees may work remotely up to two days per week. Submit each request in WorkHub and receive manager approval before working remotely.\n\nSECURITY\nEmployees must lock their workstation when away from their desk."
+    },
+    {
+      "filename": "Support_Guide.txt", "type": "txt",
+      "text": "TECHNICAL SUPPORT TICKET PROCEDURE\nCreate a ticket in HelpDesk and include a clear description and screenshot. If the issue remains unresolved for two hours, escalate the ticket to the queue lead.\n\nQueue lead: Samir Rao."
+    },
+    {
+      "filename": "HR_FAQ.docx", "type": "docx",
+      "paragraphs": [
+        "Expense reimbursement: Submit itemized receipts in ExpensePortal within 10 days of purchase. Finance reviews expense claims.",
+        "Leave requests: Send the request to the HR coordinator at least five working days in advance."
+      ]
+    },
+    {
+      "filename": "Employee_Roster.csv", "type": "csv",
+      "headers": ["Employee ID", "Name", "Office", "Status", "Department"],
+      "rows": [["E-204", "Mina Shah", "Pune", "Active", "Operations"], ["E-205", "Joel Kim", "Austin", "Active", "Finance"]]
+    },
+    {
+      "filename": "Inventory.xlsx", "type": "xlsx",
+      "headers": ["SKU", "Product", "Warehouse", "Quantity"],
+      "rows": [["KIT-77", "Field Kit", "Bay C-12", 18], ["SENSOR-4", "Air Sensor", "Bay A-03", 7]]
+    },
+    {
+      "filename": "Product_Catalog.json", "type": "json",
+      "records": [
+        {"product_id": "PRD-82", "product_name": "Aeris Sensor", "warranty_months": 18, "support_contact": "service@example.test"},
+        {"product_id": "PRD-83", "product_name": "Aeris Sensor Plus", "warranty_months": 24, "support_contact": "plus@example.test"}
+      ]
+    }
+  ],
+  "cases": [
+    {"id":"fact_employee_office","kind":"direct","question":"What office is employee E-204 assigned to?","expected_facts":["Pune"],"expected_sources":["Employee_Roster.csv"]},
+    {"id":"fact_product_warranty","kind":"direct","question":"What warranty duration applies to product PRD-82?","expected_facts":["18 months"],"expected_sources":["Product_Catalog.json"]},
+    {"id":"fact_inventory_quantity","kind":"direct","question":"How many units of KIT-77 are in stock?","expected_facts":["18"],"expected_sources":["Inventory.xlsx"]},
+    {"id":"fact_remote_days","kind":"direct","question":"How many remote-work days are allowed each week?","expected_facts":["two days"],"expected_sources":["Employee_Handbook.pdf"]},
+    {"id":"fact_expense_reviewer","kind":"direct","question":"Who reviews expense claims?","expected_facts":["Finance"],"expected_sources":["HR_FAQ.docx"]},
+    {"id":"fact_queue_lead","kind":"direct","question":"Who is the technical support queue lead?","expected_facts":["Samir Rao"],"expected_sources":["Support_Guide.txt"]},
+    {"id":"procedure_remote_work","kind":"descriptive","question":"Explain how an employee requests remote work.","expected_facts":["WorkHub","manager approval"],"expected_sources":["Employee_Handbook.pdf"]},
+    {"id":"procedure_ticket_escalation","kind":"descriptive","question":"What should a support ticket include and when should it be escalated?","expected_facts":["description","screenshot","two hours"],"expected_sources":["Support_Guide.txt"]},
+    {"id":"procedure_expense","kind":"descriptive","question":"Summarize how to submit an expense reimbursement.","expected_facts":["itemized receipts","ExpensePortal","10 days"],"expected_sources":["HR_FAQ.docx"]},
+    {"id":"yes_active_employee","kind":"yes_no","question":"Is employee E-204 active?","expected_facts":["yes","active"],"expected_sources":["Employee_Roster.csv"]},
+    {"id":"no_long_warranty","kind":"yes_no","question":"Does product PRD-82 have a 24 month warranty?","expected_facts":["no","18 months"],"expected_sources":["Product_Catalog.json"]},
+    {"id":"list_inventory_records","kind":"list_multi_fact","question":"List the warehouse and quantity for KIT-77 and SENSOR-4.","expected_facts":["Bay C-12","18","Bay A-03","7"],"expected_sources":["Inventory.xlsx"]},
+    {"id":"list_employee_offices","kind":"list_multi_fact","question":"Give the name and office for E-204 and E-205.","expected_facts":["Mina Shah","Pune","Joel Kim","Austin"],"expected_sources":["Employee_Roster.csv"]},
+    {"id":"unanswerable_launch","kind":"unanswerable","question":"What is the launch date of Project Zephyr?","expected_facts":[],"expected_sources":[],"abstain":true},
+    {"id":"unanswerable_salary","kind":"unanswerable","question":"What is Mina Shah's annual salary?","expected_facts":[],"expected_sources":[],"abstain":true}
+  ]
+}

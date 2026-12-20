@@ -1,0 +1,22 @@
+{
+  "version": "violet-harbor-regression-v1",
+  "documents": [
+    {"filename":"VHS_Product_Catalog.json","type":"json","records":[
+      {"product_id":"VHS-P411","product_name":"Nimbus Edge Plus","battery_life":"21 hours","warranty":"36 months","ports":4},
+      {"product_id":"VHS-P410","product_name":"Nimbus Edge","battery_life":"14 hours","warranty":"24 months","ports":3},
+      {"product_id":"VHS-P412","product_name":"Nimbus Edge Plus Pro","battery_life":"18 hours","warranty":"24 months","ports":6}
+    ]},
+    {"filename":"Project_Juniper_Notes.txt","type":"txt","text":"Project Juniper uses Nimbus Edge Plus, model VHS-P411.\n\nThe Juniper pilot is scheduled for the North Campus lab."},
+    {"filename":"Legacy_Vehicle_Warranty.pdf","type":"pdf","text":"Legacy vehicle coverage: 36 months or 30,000 km, whichever occurs first. The traction battery is covered for 3 years or 30,000 km. This warranty applies only to the old road vehicle program."},
+    {"filename":"Historical_Product_Notes.docx","type":"docx","paragraphs":["An archived draft listed Nimbus Edge Plus as having 18 hours of battery life; this draft is superseded by the current catalog.","A different mobility vehicle has a 3-year traction battery warranty and a 30,000 km limit."]},
+    {"filename":"Product_Inventory.csv","type":"csv","headers":["Product ID","Warehouse","Stock"],"rows":[["VHS-P411","B-14",48],["VHS-P410","B-15",17],["VHS-P412","C-08",31]]},
+    {"filename":"Support_Notes.txt","type":"txt","text":"For product questions, use the current Violet Harbor Systems catalog. Historical drafts and vehicle policies do not define product specifications."}
+  ],
+  "cases": [
+    {"id":"warranty_accuracy","question":"What is the warranty of Nimbus Edge Plus?","expected_source":"VHS_Product_Catalog.json","expected_locator":"$[0]","expected_locators":{"VHS_Product_Catalog.json":"$[0]"},"expected_fact":"36 months","forbidden_patterns":["30,000 km","mileage","traction battery"]},
+    {"id":"direct_battery","question":"According to the product catalog, what is the battery life of Nimbus Edge Plus (VHS-P411)?","expected_source":"VHS_Product_Catalog.json","expected_locator":"$[0]","expected_locators":{"VHS_Product_Catalog.json":"$[0]"},"expected_fact":"21 hours"},
+    {"id":"juniper_cross_document","question":"Which device does Project Juniper use, and what is its battery life?","expected_sources":["Project_Juniper_Notes.txt","VHS_Product_Catalog.json"],"expected_locators":{"Project_Juniper_Notes.txt":"Lines 1-1","VHS_Product_Catalog.json":"$[0]"},"expected_facts":["Nimbus Edge Plus","VHS-P411","21 hours"]},
+    {"id":"similar_product","question":"What is the battery life of Nimbus Edge (VHS-P410)?","expected_source":"VHS_Product_Catalog.json","expected_locator":"$[1]","expected_locators":{"VHS_Product_Catalog.json":"$[1]"},"expected_fact":"14 hours","forbidden_patterns":["21 hours"]},
+    {"id":"unanswerable","question":"What is the launch date of Project Zephyr?","expected_sources":[],"expected_abstention":"I could not find this in the provided documents."}
+  ]
+}
