@@ -1,0 +1,27 @@
+# Direct runtime dependencies, pinned to the versions the test suite passed with
+# (Python 3.11.5, Windows). Transitive packages are resolved by pip.
+
+# API service
+fastapi==0.162.0
+pydantic==2.14.2
+uvicorn[standard]==0.54.0
+python-multipart==0.0.33
+requests==2.34.2
+python-dotenv==1.2.4
+
+# Authentication
+pwdlib[argon2]==0.4.2
+PyJWT==2.15.1
+
+# Document parsing
+pymupdf==2.1
+openpyxl==3.1.5
+python-docx==1.2.0
+
+# Vector store, embeddings and generation
+chromadb==1.5.9
+sentence-transformers==6.2.0
+groq==1.7.0
+
+# Streamlit backup interface (frontend.py)
+streamlit==1.66.1
