@@ -122,7 +122,7 @@ The frontend holds no secrets. In development, Vite proxies `/api` to `http://12
 | `auth_db.py` | SQLite user table (`data/auth/users.db` by default, `AUTH_DB_PATH` overrides). |
 | `create_user.py` | Interactive CLI that creates admin and user accounts (password prompted, never an argument). |
 | `document_management.py` | `GET /documents`, `DELETE /documents/{id}`: lists documents from chunk files, removes files and vectors. |
-| `document_parsers.py` | Validates and parses PDF, DOCX, TXT, CSV, JSON and XLSX into segments with source locators. |
+| `document_parsers.py` | Validates and parses PDF, DOCX, TXT, CSV, JSON and XLSX into segments with source locators. PDF margin text repeated across pages is kept once; wrapped table rows are merged. |
 | `chunking.py` | Format-aware chunking: whole rows for structured data, word windows with overlap for prose. |
 | `duplicate_detection.py` | Content-hash manifest so the same file is not indexed twice. |
 | `indexing.py` | Embeds chunks and writes them into the active ChromaDB collection. |

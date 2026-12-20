@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-20T17:11:23+00:00",
+  "generated_at": "2026-12-20T17:31:09+00:00",
   "evaluation": "retrieval-only, local knowledge base, no generation",
   "fixture": "tests\\fixtures\\knowledge_base_gold.json",
   "fixture_version": "knowledge-base-gold-v1",
-  "collection": "company_knowledge_qwen3_embedding_4b_format_chunks_v2",
-  "collection_chunks": 46,
+  "collection": "company_knowledge_qwen3_embedding_4b_format_chunks_v3",
+  "collection_chunks": 40,
   "previous": {
     "config": {
       "candidate_count": 5,
@@ -16,13 +16,13 @@
     "hits": "20/20",
     "unanswerable_with_no_context": "0/4",
     "nearest_distance_answerable": {
-      "min": 0.1836,
-      "mean": 0.335,
+      "min": 0.1669,
+      "mean": 0.3312,
       "max": 0.619
     },
     "nearest_distance_unanswerable": {
       "min": 0.3723,
-      "mean": 0.512,
+      "mean": 0.5181,
       "max": 0.6703
     },
     "cases": [
@@ -44,7 +44,7 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.3196,
+        "nearest_distance": 0.2988,
         "strategy": "semantic",
         "selected_files": [
           "Northstar_Technologies_Company_Policy_Sample.pdf"
@@ -69,7 +69,7 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.4806,
+        "nearest_distance": 0.5106,
         "strategy": "semantic",
         "selected_files": [
           "Northstar_Technologies_Company_Policy_Sample.pdf"
@@ -105,7 +105,7 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.1909,
+        "nearest_distance": 0.1924,
         "strategy": "semantic",
         "selected_files": [
           "Northstar_Technologies_Company_Policy_Sample.pdf"
@@ -117,7 +117,7 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.1999,
+        "nearest_distance": 0.1669,
         "strategy": "semantic",
         "selected_files": [
           "Northstar_Technologies_Company_Policy_Sample.pdf"
@@ -203,7 +203,7 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.3521,
+        "nearest_distance": 0.3018,
         "strategy": "semantic",
         "selected_files": [
           "AsterQuay_Operations_Handbook.pdf",
@@ -248,7 +248,7 @@
         "selected_files": [
           "AsterQuay_Operations_Handbook.pdf",
           "LumenBridge_Enterprise_Test_Dossier.pdf",
-          "Northstar_Technologies_Company_Policy_Sample.pdf"
+          "Meridian_Employee_Training.csv"
         ]
       },
       {
@@ -257,7 +257,7 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.3176,
+        "nearest_distance": 0.3149,
         "strategy": "semantic",
         "selected_files": [
           "AsterQuay_Operations_Handbook.pdf",
@@ -311,7 +311,7 @@
         "answerable": false,
         "hit": false,
         "no_context": false,
-        "nearest_distance": 0.5233,
+        "nearest_distance": 0.5478,
         "strategy": "semantic",
         "selected_files": [
           "Northstar_Technologies_Company_Policy_Sample.pdf"
@@ -342,13 +342,13 @@
     "hits": "20/20",
     "unanswerable_with_no_context": "2/4",
     "nearest_distance_answerable": {
-      "min": 0.1836,
-      "mean": 0.3331,
+      "min": 0.1669,
+      "mean": 0.3312,
       "max": 0.619
     },
     "nearest_distance_unanswerable": {
-      "min": 0.5233,
-      "mean": 0.5968,
+      "min": 0.5478,
+      "mean": 0.609,
       "max": 0.6703
     },
     "cases": [
@@ -359,7 +359,7 @@
         "hit": true,
         "no_context": false,
         "nearest_distance": 0.3934,
-        "strategy": "semantic+identifier_followup",
+        "strategy": "semantic",
         "selected_files": [
           "Northstar_Technologies_Company_Policy_Sample.pdf"
         ]
@@ -370,8 +370,8 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.3196,
-        "strategy": "semantic+identifier_followup",
+        "nearest_distance": 0.2988,
+        "strategy": "semantic",
         "selected_files": [
           "Northstar_Technologies_Company_Policy_Sample.pdf"
         ]
@@ -383,7 +383,7 @@
         "hit": true,
         "no_context": false,
         "nearest_distance": 0.1993,
-        "strategy": "semantic+identifier_followup",
+        "strategy": "semantic",
         "selected_files": [
           "AsterQuay_Operations_Handbook.pdf",
           "Northstar_Technologies_Company_Policy_Sample.pdf"
@@ -395,8 +395,8 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.4427,
-        "strategy": "semantic+identifier_followup",
+        "nearest_distance": 0.5106,
+        "strategy": "semantic",
         "selected_files": [
           "Northstar_Technologies_Company_Policy_Sample.pdf"
         ]
@@ -431,8 +431,8 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.1909,
-        "strategy": "semantic+identifier_followup",
+        "nearest_distance": 0.1924,
+        "strategy": "semantic",
         "selected_files": [
           "Northstar_Technologies_Company_Policy_Sample.pdf"
         ]
@@ -443,8 +443,8 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.1999,
-        "strategy": "semantic+identifier_followup",
+        "nearest_distance": 0.1669,
+        "strategy": "semantic",
         "selected_files": [
           "Northstar_Technologies_Company_Policy_Sample.pdf"
         ]
@@ -497,8 +497,7 @@
         "strategy": "exact_id+semantic+identifier_followup",
         "selected_files": [
           "LumenBridge_Enterprise_Test_Dossier.pdf",
-          "Meridian_Employee_Training.csv",
-          "Northstar_Technologies_Company_Policy_Sample.pdf"
+          "Meridian_Employee_Training.csv"
         ]
       },
       {
@@ -524,7 +523,7 @@
         "strategy": "exact_id+semantic+identifier_followup",
         "selected_files": [
           "LumenBridge_Enterprise_Test_Dossier.pdf",
-          "Northstar_Technologies_Company_Policy_Sample.pdf"
+          "Meridian_Employee_Training.csv"
         ]
       },
       {
@@ -533,7 +532,7 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.3521,
+        "nearest_distance": 0.3018,
         "strategy": "semantic+identifier_followup",
         "selected_files": [
           "AsterQuay_Operations_Handbook.pdf",
@@ -566,7 +565,6 @@
         "selected_files": [
           "AsterQuay_Operations_Handbook.pdf",
           "LumenBridge_Enterprise_Test_Dossier.pdf",
-          "Meridian_Employee_Training.csv",
           "Northstar_Technologies_Company_Policy_Sample.pdf"
         ]
       },
@@ -581,7 +579,6 @@
         "selected_files": [
           "AsterQuay_Operations_Handbook.pdf",
           "LumenBridge_Enterprise_Test_Dossier.pdf",
-          "Meridian_Employee_Training.csv",
           "Northstar_Technologies_Company_Policy_Sample.pdf"
         ]
       },
@@ -591,7 +588,7 @@
         "answerable": true,
         "hit": true,
         "no_context": false,
-        "nearest_distance": 0.3176,
+        "nearest_distance": 0.3149,
         "strategy": "semantic+identifier_followup",
         "selected_files": [
           "AsterQuay_Operations_Handbook.pdf",
@@ -611,7 +608,6 @@
         "selected_files": [
           "AsterQuay_Operations_Handbook.pdf",
           "LumenBridge_Enterprise_Test_Dossier.pdf",
-          "Meridian_Employee_Training.csv",
           "Northstar_Technologies_Company_Policy_Sample.pdf"
         ]
       },
@@ -641,7 +637,7 @@
         "answerable": false,
         "hit": false,
         "no_context": false,
-        "nearest_distance": 0.5233,
+        "nearest_distance": 0.5478,
         "strategy": "semantic",
         "selected_files": [
           "Northstar_Technologies_Company_Policy_Sample.pdf"

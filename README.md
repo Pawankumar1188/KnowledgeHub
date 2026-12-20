@@ -136,7 +136,7 @@ abstention instead of an unverified answer. More detail: [docs/ARCHITECTURE.md](
 | | `app/auth_db.py` | SQLite user storage. |
 | | `app/create_user.py` | Interactive account-creation CLI. |
 | Documents | `app/document_management.py` | List and delete documents. |
-| Ingestion | `app/document_parsers.py` | Validate and parse the six supported formats. |
+| Ingestion | `app/document_parsers.py` | Validate and parse the six supported formats. PDF page headers and footers repeated across pages are kept once, and wrapped table rows are merged back into one row. |
 | | `app/chunking.py` | Format-aware chunking; structured rows kept intact. |
 | | `app/duplicate_detection.py` | Content-hash duplicate check. |
 | | `app/indexing.py` | Write embedded chunks to ChromaDB. |
@@ -213,7 +213,7 @@ npm run dev
 
 Open `http://localhost:5173`. Ollama must be running (`ollama serve` if it is not a background service). The Streamlit backup runs with `streamlit run frontend.py` on `http://localhost:8501`.
 
-Changing the embedding configuration does not reindex existing documents. Run `python reindex_existing_documents.py` or re-upload as an admin.
+Changing the embedding configuration or `CHUNKING_VERSION` does not reindex existing documents. Run `python reindex_existing_documents.py` or re-upload as an admin. The script reindexes only registered documents (those with a chunk file), keeps their original file names, and writes to a new collection when the version changes, leaving the previous collection untouched.
 
 ## API
 
@@ -242,7 +242,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest tests -q
 ```
 
-**Latest result: 82 passed in 9.77 s** (Python 3.11.5, Windows). The suite uses temporary directories and a temporary auth database and needs no network, Ollama or Groq. The frontend production build (`npm run build`) also passes.
+**Latest result: 86 passed in 8.96 s** (Python 3.11.5, Windows). The suite uses temporary directories and a temporary auth database and needs no network, Ollama or Groq. The frontend production build (`npm run build`) also passes.
 
 `tests/phase*_*.py` are live or manual scripts that pytest does not collect. They need local models, and some need a Groq key. For example:
 
@@ -265,7 +265,7 @@ Retrieval-only evaluation on the local knowledge base (four fictional sample doc
 python evaluate_knowledge_base.py
 ```
 
-Recorded run (`reports/knowledge_base_retrieval.json`), previous settings (5 candidates, 5 contexts, no exact or follow-up search) against current settings:
+Recorded run (`reports/knowledge_base_retrieval.json`, chunking `format_chunks_v3`, 40 chunks), previous settings (5 candidates, 5 contexts, no exact or follow-up search) against current settings:
 
 | Measure | Previous | Current |
 |---|---|---|
@@ -273,6 +273,8 @@ Recorded run (`reports/knowledge_base_retrieval.json`), previous settings (5 can
 | Unanswerable questions with no context passed to the model (4) | 0/4 | 2/4 |
 
 The two newly refused questions name identifiers that occur in no document. The two without identifiers still reach the model, which must abstain. Nearest cosine distances overlap (answerable up to 0.619, unanswerable from 0.523), so no distance cut-off is set: any value would also drop real answers. The set is small, and every answerable case was already found before the change.
+
+The `format_chunks_v3` PDF cleanup (repeated headers kept once, wrapped table rows merged; 46 → 40 chunks) left these figures unchanged with current settings: evidence hits 20/20 on both versions; identifier follow-up searches fell from 17 to 11 questions; the nearest unanswerable distance moved from 0.523 to 0.548. Its main effect, complete table rows as evidence, is not measured by this retrieval-only set.
 
 Historical prompt comparison (`reports/prompt_comparison.*`), measured on the earlier MiniLM + Ollama stack, 8 questions:
 
