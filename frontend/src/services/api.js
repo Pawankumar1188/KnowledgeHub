@@ -28,9 +28,10 @@ export async function api(path, { token, timeout = 30000, ...options } = {}) {
       throw new ApiError(message, response.status, response.headers.get('X-Request-ID'), raw)
     }
     if (payload === null) {
-      // A static host answers /api routes with its HTML page when no backend is connected.
-      const html = (response.headers.get('content-type') || '').includes('text/html')
-      throw new ApiError(html ? 'No API is connected to this site. Run the FastAPI backend to sign in, or explore the demo.'
+      // FastAPI always replies with JSON. A static host without the backend answers /api routes with
+      // its HTML page or an empty body instead.
+      const json = (response.headers.get('content-type') || '').includes('application/json')
+      throw new ApiError(!json ? 'No API is connected to this site. Run the FastAPI backend to sign in, or explore the demo.'
         : 'The service returned an invalid response.', response.status)
     }
     return payload
