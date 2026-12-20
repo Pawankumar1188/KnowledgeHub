@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 import os
 
+from app.settings import CHUNKING_VERSION
+
 
 @dataclass(frozen=True)
 class RetrievalConfig:
@@ -12,7 +14,7 @@ class RetrievalConfig:
     hybrid_enabled: bool = False
     max_multihop_iterations: int = 2
     exact_id_search: bool = True
-    version: str = "format_chunks_v2"
+    version: str = CHUNKING_VERSION
 
     def __post_init__(self):
         if self.candidate_count < 1 or self.final_context_count < 1:

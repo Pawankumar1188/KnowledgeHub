@@ -12,7 +12,7 @@ from app.grounding_service import enforce_policy, structured_question_answer
 from app.prompt_versions import DEFAULT_PROMPT_VERSION, get_prompt
 from app.embeddings import get_embedding_model
 from app.llm_service import generate_text
-from app.settings import COLLECTION_NAME, DB_DIR, EMBEDDING_MODEL, LLM_MODEL
+from app.settings import CHUNKING_VERSION, COLLECTION_NAME, DB_DIR, EMBEDDING_MODEL, LLM_MODEL
 
 logger = logging.getLogger(__name__)
 
@@ -46,7 +46,7 @@ def get_collection():
         metadata = None
         if COLLECTION_NAME != "company_knowledge":
             metadata = {"hnsw:space": "cosine", "embedding_model": EMBEDDING_MODEL,
-                        "chunking_version": "format_chunks_v2"}
+                        "chunking_version": CHUNKING_VERSION}
         return client.get_or_create_collection(name=COLLECTION_NAME,
                                                metadata=metadata,
                                                embedding_function=None)

@@ -66,3 +66,50 @@ def test_pdf_table_rows_keep_headers_and_entities_through_temporary_chroma(tmp_p
     assert all(meta["record_type"] == "table_row" for meta in stored["metadatas"])
     assert any("Name: Employee B" in text and "Overall: 91.15" in text
                for text in stored["documents"])
+
+
+def _pdf_with_repeated_header(pymupdf, pages=3):
+    doc = pymupdf.open()
+    for number in range(1, pages + 1):
+        page = doc.new_page(width=612, height=792)
+        page.insert_text((60, 30), "ACME / POLICY MANUAL AC-01", fontsize=8)
+        page.insert_text((60, 300), f"Section {number} body text about rule number {number}.", fontsize=11)
+        page.insert_text((60, 780), f"Internal sample | Page {number}", fontsize=8)
+    return doc.tobytes()
+
+
+def test_repeated_page_headers_and_footers_are_kept_once():
+    pymupdf = pytest.importorskip("pymupdf")
+    segments = parse_document("manual.pdf", "pdf", _pdf_with_repeated_header(pymupdf))
+    texts = [s.text for s in segments]
+    assert sum("POLICY MANUAL" in t for t in texts) == 1
+    assert sum("Internal sample" in t for t in texts) == 1
+    assert all(any(f"rule number {n}" in t for t in texts) for n in (1, 2, 3))
+
+
+def test_single_page_pdf_keeps_its_margin_text():
+    pymupdf = pytest.importorskip("pymupdf")
+    segments = parse_document("one.pdf", "pdf", _pdf_with_repeated_header(pymupdf, pages=1))
+    assert any("POLICY MANUAL" in s.text for s in segments)
+
+
+def test_wrapped_rows_merge_only_when_close_and_continuing():
+    from app.document_parsers import _merge_wrapped_rows
+    rows = [["Question", "Answer"], ["How many days may I work remotely each", "Up to two days with manager"],
+            ["week?", "approval. Section 2.1."], ["How early must I ask?", "48 hours."],
+            ["", "Section 2.2."], ["Who approves?", "The manager."]]
+    gaps = [None, 22.5, 4.5, 22.5, 4.5, 22.5]
+    merged, spans = _merge_wrapped_rows(rows, gaps)
+    assert merged[1] == ["How many days may I work remotely each week?",
+                         "Up to two days with manager approval. Section 2.1."]
+    assert merged[2] == ["How early must I ask?", "48 hours. Section 2.2."]
+    assert len(merged) == 4 and spans == [1, 2, 2, 1]
+
+
+def test_tight_borderless_tables_and_new_records_are_not_merged():
+    from app.document_parsers import _merge_wrapped_rows
+    tight = [["Field", "Value"], ["Invoice", "A1"], ["Supplier", "B"], ["Total", "9"]]
+    assert _merge_wrapped_rows(tight, [None, 2.5, 2.5, 2.5])[0] == tight
+    # Close row whose first cell starts a new record (capitalised) stays separate.
+    rows = [["Name", "Score"], ["Asha", "80"], ["Ravi", "75"], ["Meena", "90"]]
+    assert _merge_wrapped_rows(rows, [None, 22.5, 4.5, 22.5])[0] == rows

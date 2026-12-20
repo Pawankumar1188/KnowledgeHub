@@ -53,6 +53,76 @@ def _decode(content: bytes) -> str:
         raise ValueError("Text files must use UTF-8 encoding") from exc
 
 
+# Page furniture: blocks in the top or bottom margin whose text, ignoring digits such as page
+# numbers, repeats on several pages. Only the first occurrence is kept, so the header's
+# information (for example a policy ID) stays searchable once instead of in every chunk.
+MARGIN_FRACTION = 0.08
+
+
+def _margin_key(block, page_height):
+    x0, y0, x1, y1 = block[:4]
+    if y1 > page_height * MARGIN_FRACTION and y0 < page_height * (1 - MARGIN_FRACTION):
+        return None
+    return re.sub(r"\d+", "#", " ".join(block[4].split()).casefold())
+
+
+def _repeated_margin_keys(doc) -> set[str]:
+    if doc.page_count < 2:
+        return set()
+    pages_with = {}
+    for page in doc:
+        for block in page.get_text("blocks"):
+            if len(block) >= 5 and isinstance(block[4], str) and block[4].strip():
+                key = _margin_key(block, page.rect.height)
+                if key:
+                    pages_with.setdefault(key, set()).add(page.number)
+    return {key for key, pages in pages_with.items() if len(pages) >= 2}
+
+
+# Wrapped table rows: borderless PDF tables can report each wrapped line of a cell as its own
+# row. A row is merged into the previous one only when it sits much closer to it than rows in
+# that table normally do AND it reads as a continuation (empty or lowercase first cell).
+CONTINUATION_GAP_RATIO = 0.5
+
+
+def _merge_wrapped_rows(rows, gaps):
+    """rows: cell texts per row (header first); gaps: vertical gap before each row (None if unknown)."""
+    known = sorted(g for g in gaps[1:] if g is not None)
+    if len(known) < 2:
+        return rows, [1] * len(rows)
+    typical = known[len(known) // 2]
+    merged, spans = [rows[0]], [1]
+    for values, gap in zip(rows[1:], gaps[1:]):
+        first = values[0].strip() if values else ""
+        reads_as_continuation = not first or first[0].islower()
+        if (len(merged) > 1 and gap is not None and typical > 0
+                and gap < typical * CONTINUATION_GAP_RATIO and reads_as_continuation):
+            merged[-1] = [" ".join(part for part in (a.strip(), b.strip()) if part)
+                          for a, b in zip(merged[-1], values)]
+            spans[-1] += 1
+        else:
+            merged.append(values)
+            spans.append(1)
+    return merged, spans
+
+
+def _row_gaps(page, table):
+    """Vertical distance between the text of consecutive table rows."""
+    import pymupdf
+    words = page.get_text("words")
+    gaps, previous_bottom = [], None
+    for row in table.rows:
+        rect = pymupdf.Rect(row.bbox)
+        inside = [w for w in words if rect.contains(pymupdf.Point((w[0] + w[2]) / 2, (w[1] + w[3]) / 2))]
+        if not inside:
+            gaps.append(None)
+            continue
+        top, bottom = min(w[1] for w in inside), max(w[3] for w in inside)
+        gaps.append(None if previous_bottom is None else top - previous_bottom)
+        previous_bottom = bottom
+    return gaps
+
+
 def parse_pdf(filename: str, content: bytes) -> list[Segment]:
     import pymupdf
     try:
@@ -60,6 +130,8 @@ def parse_pdf(filename: str, content: bytes) -> list[Segment]:
         if doc.needs_pass:
             raise ValueError("Password-protected PDF files are not supported")
         segments = []
+        repeated_margins = _repeated_margin_keys(doc)
+        kept_margins = set()
         for page_number, page in enumerate(doc, 1):
             tables = []
             try:
@@ -81,6 +153,10 @@ def parse_pdf(filename: str, content: bytes) -> list[Segment]:
                     ])
                 if not rows:
                     continue
+                try:
+                    rows, _ = _merge_wrapped_rows(rows, _row_gaps(page, table))
+                except Exception:
+                    pass  # keep the rows as detected if their geometry cannot be read
                 headers = [" ".join(value.split()) for value in rows[0]]
                 for row_number, values in enumerate(rows[1:], 1):
                     fields = []
@@ -113,6 +189,11 @@ def parse_pdf(filename: str, content: bytes) -> list[Segment]:
                 center_x, center_y = (x0 + x1) / 2, (y0 + y1) / 2
                 in_table = any(bounds.contains(pymupdf.Point(center_x, center_y))
                                for bounds in table_bounds)
+                margin_key = _margin_key(block, page.rect.height)
+                if margin_key in repeated_margins:
+                    if margin_key in kept_margins:
+                        continue
+                    kept_margins.add(margin_key)
                 if not in_table:
                     segments.append(Segment(block[4].strip(), f"Page {page_number}",
                                             {"page_number": page_number}))

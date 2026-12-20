@@ -19,7 +19,8 @@ _DEFAULT_EMBEDDING_MODEL = ("sentence-transformers/all-MiniLM-L6-v2"
                             if EMBEDDING_PROVIDER in {"sentence-transformers", "minilm"}
                             else "qwen3-embedding:4b")
 EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL", _DEFAULT_EMBEDDING_MODEL)
-CHUNKING_VERSION = "format_chunks_v2"
+# v3: repeated PDF page headers/footers kept once; wrapped PDF table rows merged.
+CHUNKING_VERSION = "format_chunks_v3"
 
 if LLM_PROVIDER not in {"groq", "ollama"}:
     raise ValueError("LLM_PROVIDER must be 'groq' or 'ollama'")
