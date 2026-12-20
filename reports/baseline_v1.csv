@@ -1,0 +1,8 @@
+﻿id,question,type,answer,facts_correct,citation_format_valid,correct_source,latency_seconds,passed,error
+T01,How many days per week can Northstar employees work from home?,answerable,"According to Section 2.1 of the Northstar Technologies Company Policy Sample, eligible employees may work remotely up to two days per workweek, subject to prior approval from the direct manager [S1].",True,True,True,12.23,True,
+T02,How many annual leave days do Northstar employees receive?,answerable,"According to the provided document excerpts, Northstar employees receive 18 paid annual leave days per calendar year. [S1]",True,True,True,3.22,True,
+T03,How long does Cedarline Analytics retain security audit logs?,answerable,Cedarline Analytics retains centralized authentication and security audit logs for 180 days [S3].,True,True,True,3.08,True,
+T04,What is the minimum password length at Cedarline Analytics?,answerable,The minimum password length at Cedarline Analytics is 14 characters. [S1],True,True,True,3.11,True,
+T05,What is the top speed of VoltEdge VE2?,answerable,The top speed of VoltEdge VE2 is 72 km/h [S3].,True,True,True,3.03,True,
+T06,What does error code BRK-09 mean on the VoltEdge VE2?,answerable,"Error code BRK-09 on the VoltEdge VE2 indicates a ""Brake sensor mismatch."" According to the product service handbook, this error code should not be ignored, and the scooter should not be ridden until a service inspection is completed. [S1]",True,True,True,3.67,True,
+T07,What was Cedarline Analytics' annual revenue for FY2025?,unanswerable,I could not find this in the provided documents.,True,False,,3.02,True,

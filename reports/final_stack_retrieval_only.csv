@@ -1,0 +1,16 @@
+﻿case_id,question,expected_sources,retrieved_sources,source_hit,selected_context_count,retrieval_latency_ms
+fact_employee_office,What office is employee E-204 assigned to?,['Employee_Roster.csv'],"['Employee_Handbook.pdf', 'Employee_Roster.csv', 'Inventory.xlsx']",True,5,251.12
+fact_product_warranty,What warranty duration applies to product PRD-82?,['Product_Catalog.json'],"['Inventory.xlsx', 'Product_Catalog.json', 'Support_Guide.txt']",True,5,240.96
+fact_inventory_quantity,How many units of KIT-77 are in stock?,['Inventory.xlsx'],"['Employee_Roster.csv', 'Inventory.xlsx', 'Product_Catalog.json']",True,5,130.5
+fact_remote_days,How many remote-work days are allowed each week?,['Employee_Handbook.pdf'],"['Employee_Handbook.pdf', 'HR_FAQ.docx', 'Product_Catalog.json']",True,5,233.09
+fact_expense_reviewer,Who reviews expense claims?,['HR_FAQ.docx'],"['Employee_Handbook.pdf', 'Employee_Roster.csv', 'HR_FAQ.docx', 'Support_Guide.txt']",True,5,291.1
+fact_queue_lead,Who is the technical support queue lead?,['Support_Guide.txt'],"['Employee_Roster.csv', 'Inventory.xlsx', 'Product_Catalog.json', 'Support_Guide.txt']",True,5,240.41
+procedure_remote_work,Explain how an employee requests remote work.,['Employee_Handbook.pdf'],"['Employee_Handbook.pdf', 'Employee_Roster.csv', 'HR_FAQ.docx', 'Support_Guide.txt']",True,5,241.45
+procedure_ticket_escalation,What should a support ticket include and when should it be escalated?,['Support_Guide.txt'],"['Employee_Handbook.pdf', 'HR_FAQ.docx', 'Product_Catalog.json', 'Support_Guide.txt']",True,5,181.98
+procedure_expense,Summarize how to submit an expense reimbursement.,['HR_FAQ.docx'],"['Employee_Handbook.pdf', 'Employee_Roster.csv', 'HR_FAQ.docx', 'Support_Guide.txt']",True,5,239.62
+yes_active_employee,Is employee E-204 active?,['Employee_Roster.csv'],"['Employee_Handbook.pdf', 'Employee_Roster.csv', 'Inventory.xlsx']",True,5,231.46
+no_long_warranty,Does product PRD-82 have a 24 month warranty?,['Product_Catalog.json'],"['Inventory.xlsx', 'Product_Catalog.json', 'Support_Guide.txt']",True,5,148.26
+list_inventory_records,List the warehouse and quantity for KIT-77 and SENSOR-4.,['Inventory.xlsx'],"['Employee_Roster.csv', 'Inventory.xlsx', 'Product_Catalog.json']",True,5,139.03
+list_employee_offices,Give the name and office for E-204 and E-205.,['Employee_Roster.csv'],"['Employee_Roster.csv', 'Inventory.xlsx', 'Product_Catalog.json']",True,5,158.29
+unanswerable_launch,What is the launch date of Project Zephyr?,[],"['Employee_Roster.csv', 'Inventory.xlsx', 'Product_Catalog.json', 'Support_Guide.txt']",,5,249.99
+unanswerable_salary,What is Mina Shah's annual salary?,[],"['Employee_Handbook.pdf', 'Employee_Roster.csv', 'HR_FAQ.docx', 'Product_Catalog.json']",,5,233.47

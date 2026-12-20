@@ -1,0 +1,235 @@
+{
+  "chunks": 123,
+  "relevant_source_documents": 6,
+  "distractor_chunks": 114,
+  "method": "real MiniLM embeddings; real isolated Chroma; reconstructed top-five versus Stage 2A retrieval; same five cases",
+  "baseline_metrics": {
+    "answerable_count": 7,
+    "unanswerable_count": 1,
+    "hit_rate_at_5": 0.5714285714285714,
+    "recall_at_5": 0.5,
+    "precision_at_5": 0.1357142857142857,
+    "mrr": 0.5714285714285714,
+    "cross_document_evidence_coverage": 0.0,
+    "no_evidence_detection_rate": 0.0,
+    "irrelevant_context_rate": 0.8642857142857142
+  },
+  "improved_metrics": {
+    "answerable_count": 7,
+    "unanswerable_count": 1,
+    "hit_rate_at_5": 0.5714285714285714,
+    "recall_at_5": 0.5,
+    "precision_at_5": 0.1357142857142857,
+    "mrr": 0.5714285714285714,
+    "cross_document_evidence_coverage": 0.0,
+    "no_evidence_detection_rate": 0.0,
+    "irrelevant_context_rate": 0.8642857142857142
+  },
+  "per_query": [
+    {
+      "id": "warranty_accuracy",
+      "question": "What is the warranty of Nimbus Edge Plus?",
+      "required_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "baseline_sources": [
+        "archive_06.txt",
+        "archive_09.txt",
+        "archive_08.txt",
+        "archive_17.txt",
+        "archive_16.txt"
+      ],
+      "improved_sources": [
+        "archive_06.txt",
+        "archive_09.txt",
+        "archive_08.txt",
+        "archive_17.txt",
+        "archive_16.txt"
+      ],
+      "baseline_latency_ms": null,
+      "improved_latency_ms": 12.41,
+      "baseline_no_evidence": false,
+      "improved_no_evidence": false,
+      "baseline_irrelevant": 1.0,
+      "improved_irrelevant": 1.0
+    },
+    {
+      "id": "direct_battery",
+      "question": "According to the product catalog, what is the battery life of Nimbus Edge Plus (VHS-P411)?",
+      "required_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "baseline_sources": [
+        "archive_02.txt",
+        "archive_01.txt",
+        "archive_00.txt",
+        "archive_12.txt",
+        "archive_17.txt"
+      ],
+      "improved_sources": [
+        "archive_02.txt",
+        "archive_01.txt",
+        "archive_00.txt",
+        "archive_12.txt",
+        "archive_17.txt"
+      ],
+      "baseline_latency_ms": null,
+      "improved_latency_ms": 13.26,
+      "baseline_no_evidence": false,
+      "improved_no_evidence": false,
+      "baseline_irrelevant": 1.0,
+      "improved_irrelevant": 1.0
+    },
+    {
+      "id": "juniper_cross_document",
+      "question": "Which device does Project Juniper use, and what is its battery life?",
+      "required_sources": [
+        "Project_Juniper_Notes.txt",
+        "VHS_Product_Catalog.json"
+      ],
+      "baseline_sources": [
+        "Project_Juniper_Notes.txt",
+        "archive_03.txt",
+        "archive_05.txt",
+        "archive_16.txt",
+        "archive_04.txt"
+      ],
+      "improved_sources": [
+        "Project_Juniper_Notes.txt",
+        "archive_03.txt",
+        "archive_05.txt",
+        "archive_16.txt",
+        "archive_04.txt"
+      ],
+      "baseline_latency_ms": null,
+      "improved_latency_ms": 11.99,
+      "baseline_no_evidence": false,
+      "improved_no_evidence": false,
+      "baseline_irrelevant": 0.8,
+      "improved_irrelevant": 0.8
+    },
+    {
+      "id": "similar_product",
+      "question": "What is the battery life of Nimbus Edge (VHS-P410)?",
+      "required_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "baseline_sources": [
+        "archive_00.txt",
+        "archive_07.txt",
+        "archive_02.txt"
+      ],
+      "improved_sources": [
+        "archive_00.txt",
+        "archive_07.txt",
+        "archive_02.txt"
+      ],
+      "baseline_latency_ms": null,
+      "improved_latency_ms": 10.75,
+      "baseline_no_evidence": false,
+      "improved_no_evidence": false,
+      "baseline_irrelevant": 1.0,
+      "improved_irrelevant": 1.0
+    },
+    {
+      "id": "unanswerable",
+      "question": "What is the launch date of Project Zephyr?",
+      "required_sources": [],
+      "baseline_sources": [
+        "Project_Juniper_Notes.txt",
+        "archive_03.txt",
+        "archive_09.txt",
+        "archive_16.txt",
+        "archive_04.txt"
+      ],
+      "improved_sources": [
+        "Project_Juniper_Notes.txt",
+        "archive_03.txt",
+        "archive_09.txt",
+        "archive_16.txt",
+        "archive_04.txt"
+      ],
+      "baseline_latency_ms": null,
+      "improved_latency_ms": 12.15,
+      "baseline_no_evidence": false,
+      "improved_no_evidence": false,
+      "baseline_irrelevant": 1.0,
+      "improved_irrelevant": 1.0
+    },
+    {
+      "id": "challenge_employee_id",
+      "question": "Which department is employee E-1042 assigned to?",
+      "required_sources": [
+        "Challenge_Employees.csv"
+      ],
+      "baseline_sources": [
+        "Challenge_Employees.csv",
+        "Project_Juniper_Notes.txt",
+        "archive_04.txt",
+        "archive_09.txt"
+      ],
+      "improved_sources": [
+        "Challenge_Employees.csv",
+        "Project_Juniper_Notes.txt",
+        "archive_04.txt",
+        "archive_09.txt"
+      ],
+      "baseline_latency_ms": null,
+      "improved_latency_ms": 9.97,
+      "baseline_no_evidence": false,
+      "improved_no_evidence": false,
+      "baseline_irrelevant": 0.75,
+      "improved_irrelevant": 0.75
+    },
+    {
+      "id": "challenge_error_code",
+      "question": "What does error code ERR-208 indicate?",
+      "required_sources": [
+        "Challenge_Support.docx"
+      ],
+      "baseline_sources": [
+        "Challenge_Support.docx",
+        "archive_08.txt",
+        "archive_09.txt",
+        "archive_05.txt"
+      ],
+      "improved_sources": [
+        "Challenge_Support.docx",
+        "archive_08.txt",
+        "archive_09.txt",
+        "archive_05.txt"
+      ],
+      "baseline_latency_ms": null,
+      "improved_latency_ms": 12.92,
+      "baseline_no_evidence": false,
+      "improved_no_evidence": false,
+      "baseline_irrelevant": 0.75,
+      "improved_irrelevant": 0.75
+    },
+    {
+      "id": "challenge_policy_value",
+      "question": "How many annual leave days are in the current policy?",
+      "required_sources": [
+        "Challenge_Policy.pdf"
+      ],
+      "baseline_sources": [
+        "Challenge_Policy.pdf",
+        "Legacy_Vehicle_Warranty.pdf",
+        "archive_04.txt",
+        "archive_06.txt"
+      ],
+      "improved_sources": [
+        "Challenge_Policy.pdf",
+        "Legacy_Vehicle_Warranty.pdf",
+        "archive_04.txt",
+        "archive_06.txt"
+      ],
+      "baseline_latency_ms": null,
+      "improved_latency_ms": 13.19,
+      "baseline_no_evidence": false,
+      "improved_no_evidence": false,
+      "baseline_irrelevant": 0.75,
+      "improved_irrelevant": 0.75
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "generated_at": "2026-11-03T09:49:05.391911+00:00",
+  "total_tests": 7,
+  "passed_tests": 7,
+  "rule_based_pass_rate": 100.0,
+  "average_latency_seconds": 4.93,
+  "results": [
+    {
+      "id": "T01",
+      "question": "How many days per week can Northstar employees work from home?",
+      "type": "answerable",
+      "answer": "According to Section 2.1 of the Northstar Technologies Company Policy Sample, eligible employees may work remotely up to two days per workweek, subject to prior approval from the direct manager [S1].",
+      "facts_correct": true,
+      "citation_format_valid": true,
+      "correct_source": true,
+      "latency_seconds": 15.45,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "T02",
+      "question": "How many annual leave days do Northstar employees receive?",
+      "type": "answerable",
+      "answer": "According to the retrieved document excerpts, full-time employees receive 18 paid annual leave days per calendar year, accrued proportionately for employees who join midyear [S1].",
+      "facts_correct": true,
+      "citation_format_valid": true,
+      "correct_source": true,
+      "latency_seconds": 3.31,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "T03",
+      "question": "How long does Cedarline Analytics retain security audit logs?",
+      "type": "answerable",
+      "answer": "Cedarline Analytics retains centralized authentication and security audit logs for 180 days [S3].",
+      "facts_correct": true,
+      "citation_format_valid": true,
+      "correct_source": true,
+      "latency_seconds": 3.13,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "T04",
+      "question": "What is the minimum password length at Cedarline Analytics?",
+      "type": "answerable",
+      "answer": "According to Cedarline Analytics' security policy, passwords must be at least 14 characters long [S1].",
+      "facts_correct": true,
+      "citation_format_valid": true,
+      "correct_source": true,
+      "latency_seconds": 3.05,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "T05",
+      "question": "What is the top speed of VoltEdge VE2?",
+      "type": "answerable",
+      "answer": "The top speed of the VoltEdge VE2 is 72 km/h [S3].",
+      "facts_correct": true,
+      "citation_format_valid": true,
+      "correct_source": true,
+      "latency_seconds": 3.06,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "T06",
+      "question": "What does error code BRK-09 mean on the VoltEdge VE2?",
+      "type": "answerable",
+      "answer": "Error code BRK-09 on the VoltEdge VE2 indicates a brake sensor mismatch. According to the document excerpt [S1], page 5, \"BRK-09 Brake sensor mismatch. Do not ride until a service inspection is completed.\"",
+      "facts_correct": true,
+      "citation_format_valid": true,
+      "correct_source": true,
+      "latency_seconds": 3.62,
+      "passed": true,
+      "error": null
+    },
+    {
+      "id": "T07",
+      "question": "What was Cedarline Analytics' annual revenue for FY2025?",
+      "type": "unanswerable",
+      "answer": "I could not find this in the provided documents.",
+      "facts_correct": true,
+      "citation_format_valid": false,
+      "correct_source": null,
+      "latency_seconds": 2.91,
+      "passed": true,
+      "error": null
+    }
+  ]
+}

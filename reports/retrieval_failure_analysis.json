@@ -1,0 +1,92 @@
+{
+  "dataset_version": "stage2b-v1",
+  "failure_count": 8,
+  "failures": [
+    {
+      "id": "q24",
+      "question": "What is the launch date of Project Zephyr?",
+      "kind": "unanswerable_not_detected",
+      "expected": [],
+      "actual": [
+        "projects.txt",
+        "products.json"
+      ],
+      "strategy": "baseline"
+    },
+    {
+      "id": "q35",
+      "question": "What is the warranty of the Orion Quantum Tablet VHS-P999?",
+      "kind": "unanswerable_not_detected",
+      "expected": [],
+      "actual": [
+        "products.json",
+        "projects.txt"
+      ],
+      "strategy": "baseline"
+    },
+    {
+      "id": "q36",
+      "question": "What is employee E-9999's salary?",
+      "kind": "unanswerable_not_detected",
+      "expected": [],
+      "actual": [
+        "employees.csv",
+        "products.json"
+      ],
+      "strategy": "baseline"
+    },
+    {
+      "id": "q37",
+      "question": "What is the resolution procedure for error ERR-999?",
+      "kind": "unanswerable_not_detected",
+      "expected": [],
+      "actual": [
+        "support.docx"
+      ],
+      "strategy": "baseline"
+    },
+    {
+      "id": "q24",
+      "question": "What is the launch date of Project Zephyr?",
+      "kind": "unanswerable_not_detected",
+      "expected": [],
+      "actual": [
+        "projects.txt",
+        "products.json"
+      ],
+      "strategy": "improved"
+    },
+    {
+      "id": "q35",
+      "question": "What is the warranty of the Orion Quantum Tablet VHS-P999?",
+      "kind": "unanswerable_not_detected",
+      "expected": [],
+      "actual": [
+        "products.json",
+        "projects.txt"
+      ],
+      "strategy": "improved"
+    },
+    {
+      "id": "q36",
+      "question": "What is employee E-9999's salary?",
+      "kind": "unanswerable_not_detected",
+      "expected": [],
+      "actual": [
+        "employees.csv",
+        "products.json"
+      ],
+      "strategy": "improved"
+    },
+    {
+      "id": "q37",
+      "question": "What is the resolution procedure for error ERR-999?",
+      "kind": "unanswerable_not_detected",
+      "expected": [],
+      "actual": [
+        "support.docx"
+      ],
+      "strategy": "improved"
+    }
+  ]
+}

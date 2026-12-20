@@ -1,0 +1,2168 @@
+{
+  "generated_at": "2026-12-19T17:10:57.314413+00:00",
+  "evaluation": "single controlled paired live comparison",
+  "fixture": "tests\\fixtures\\stage2c_manual_regressions.json",
+  "fixture_version": "violet-harbor-regression-v1",
+  "document_chunks": 12,
+  "model": "llama3.2:3b",
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "retrieval_configuration": {
+    "from_environment": true,
+    "RAG_MAX_HOPS": "0"
+  },
+  "isolated_chroma": true,
+  "case_ids": [
+    "warranty_direct",
+    "warranty_condition",
+    "battery_numeric",
+    "juniper_cross_document",
+    "similar_product",
+    "structured_inventory",
+    "structured_ports",
+    "unanswerable"
+  ],
+  "summaries": {
+    "v3_claim_grounding": {
+      "cases": 8,
+      "answer_correctness": 0.5,
+      "citation_validity": 1.0,
+      "grounding_verification": 1.0,
+      "abstention_correctness": 0.625,
+      "mean_latency_ms": 8057.38
+    },
+    "v4_prompt_optimized": {
+      "cases": 8,
+      "answer_correctness": 0.625,
+      "citation_validity": 1.0,
+      "grounding_verification": 1.0,
+      "abstention_correctness": 0.75,
+      "mean_latency_ms": 7328.54
+    }
+  },
+  "selected_prompt_version": "v4_prompt_optimized",
+  "results": [
+    {
+      "case_id": "warranty_direct",
+      "question": "What is the warranty of Nimbus Edge Plus (VHS-P411)?",
+      "prompt_version": "v3_claim_grounding",
+      "expected_facts": [
+        "36 months"
+      ],
+      "expected_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "According to the product catalog, Nimbus Edge Plus has a warranty of 36 months [S3] Additional requested conditions could not be verified from the provided documents.",
+      "original_generated_answer": "The warranty of Nimbus Edge Plus (VHS-P411) is 36 months. [S3]",
+      "correctness": true,
+      "fact_matches": true,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "valid",
+      "citations_used": [
+        "S3"
+      ],
+      "citation_label_sources": {
+        "S3": "VHS_Product_Catalog.json"
+      },
+      "grounding_status": "partially_supported",
+      "grounding_verification_passed": true,
+      "claims_verified": [
+        {
+          "claim": "According to the product catalog, Nimbus Edge Plus has a warranty of 36 months",
+          "sources": [
+            "S3"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S3",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-1-1",
+              "source_locator": "$[0]",
+              "excerpt": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+            }
+          ]
+        }
+      ],
+      "claims_rejected": [
+        {
+          "claim": "The warranty of Nimbus Edge Plus (VHS-P411) is 36 months",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        },
+        {
+          "claim": "This information is also supported by the fact that Nimbus Edge Plus is used in Project Juniper, model VHS-P411, as stated in Project Juniper Notes",
+          "sources": [
+            "S4"
+          ],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "grounding_details": [
+        {
+          "claim": "The warranty of Nimbus Edge Plus (VHS-P411) is 36 months",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        },
+        {
+          "claim": "According to the product catalog, Nimbus Edge Plus has a warranty of 36 months",
+          "sources": [
+            "S3"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S3",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-1-1",
+              "source_locator": "$[0]",
+              "excerpt": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+            }
+          ]
+        },
+        {
+          "claim": "This information is also supported by the fact that Nimbus Edge Plus is used in Project Juniper, model VHS-P411, as stated in Project Juniper Notes",
+          "sources": [
+            "S4"
+          ],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "abstention_correctness": true,
+      "abstained": false,
+      "latency_ms": 13075.12,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 15.48,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 0.5711,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S2",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 0.5939,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        },
+        {
+          "label": "S3",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[0]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-1-1",
+          "distance": 0.6792,
+          "snippet": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+        },
+        {
+          "label": "S4",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 1",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-1-1",
+          "distance": 0.9403,
+          "snippet": "An archived draft listed Nimbus Edge Plus as having 18 hours of battery life; this draft is superseded by the current catalog."
+        },
+        {
+          "label": "S5",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-1-1",
+          "distance": 1.024,
+          "snippet": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "warranty_condition",
+      "question": "Is the warranty of Nimbus Edge Plus 36 months or 30,000 km, whichever occurs first?",
+      "prompt_version": "v3_claim_grounding",
+      "expected_facts": [
+        "36 months"
+      ],
+      "expected_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "I could not find this in the provided documents.",
+      "original_generated_answer": "According to the provided documents, the warranty of Nimbus Edge Plus is 24 months, not 36 months or 30,000 km, whichever occurs first. [S4]",
+      "correctness": false,
+      "fact_matches": false,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "not_required",
+      "citations_used": [],
+      "citation_label_sources": {},
+      "grounding_status": "not_required",
+      "grounding_verification_passed": true,
+      "claims_verified": [],
+      "claims_rejected": [],
+      "grounding_details": [],
+      "abstention_correctness": false,
+      "abstained": true,
+      "latency_ms": 8398.1,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 33.15,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 1",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-1-1",
+          "distance": 0.964,
+          "snippet": "An archived draft listed Nimbus Edge Plus as having 18 hours of battery life; this draft is superseded by the current catalog."
+        },
+        {
+          "label": "S2",
+          "filename": "Legacy_Vehicle_Warranty.pdf",
+          "document_id": null,
+          "page": 1,
+          "source_locator": "Page 1",
+          "file_type": "pdf",
+          "chunk_id": "Legacy_Vehicle_Warranty.pdf-1-1",
+          "distance": 0.9855,
+          "snippet": "Legacy vehicle coverage: 36 months or 30,000 km, whichever occurs first. The traction battery is covered for 3"
+        },
+        {
+          "label": "S3",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 2",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-2-1",
+          "distance": 0.9949,
+          "snippet": "A different mobility vehicle has a 3-year traction battery warranty and a 30,000 km limit."
+        },
+        {
+          "label": "S4",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 1.0067,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S5",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 1.1012,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "battery_numeric",
+      "question": "According to the product catalog, what is the battery life of Nimbus Edge Plus (VHS-P411)?",
+      "prompt_version": "v3_claim_grounding",
+      "expected_facts": [
+        "21 hours"
+      ],
+      "expected_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "The battery life of Nimbus Edge Plus (VHS-P411) is 21 hours, as stated in the product catalog [S4].",
+      "original_generated_answer": "The battery life of Nimbus Edge Plus (VHS-P411) is 21 hours, as stated in the product catalog [S4].",
+      "correctness": true,
+      "fact_matches": true,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "valid",
+      "citations_used": [
+        "S4"
+      ],
+      "citation_label_sources": {
+        "S4": "VHS_Product_Catalog.json"
+      },
+      "grounding_status": "supported_by_verifier",
+      "grounding_verification_passed": true,
+      "claims_verified": [
+        {
+          "claim": "The battery life of Nimbus Edge Plus (VHS-P411) is 21 hours, as stated in the product catalog",
+          "sources": [
+            "S4"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S4",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-1-1",
+              "source_locator": "$[0]",
+              "excerpt": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+            }
+          ]
+        }
+      ],
+      "claims_rejected": [],
+      "grounding_details": [
+        {
+          "claim": "The battery life of Nimbus Edge Plus (VHS-P411) is 21 hours, as stated in the product catalog",
+          "sources": [
+            "S4"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S4",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-1-1",
+              "source_locator": "$[0]",
+              "excerpt": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+            }
+          ]
+        }
+      ],
+      "abstention_correctness": true,
+      "abstained": false,
+      "latency_ms": 2974.52,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 19.79,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 1",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-1-1",
+          "distance": 0.4173,
+          "snippet": "An archived draft listed Nimbus Edge Plus as having 18 hours of battery life; this draft is superseded by the current catalog."
+        },
+        {
+          "label": "S2",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 0.6993,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S3",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 0.7368,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        },
+        {
+          "label": "S4",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[0]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-1-1",
+          "distance": 0.8025,
+          "snippet": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+        },
+        {
+          "label": "S5",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-1-1",
+          "distance": 0.9816,
+          "snippet": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "juniper_cross_document",
+      "question": "Which device does Project Juniper use, and what is its battery life?",
+      "prompt_version": "v3_claim_grounding",
+      "expected_facts": [
+        "Nimbus Edge Plus",
+        "VHS-P411",
+        "21 hours"
+      ],
+      "expected_sources": [
+        "Project_Juniper_Notes.txt",
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "Project Juniper uses Nimbus Edge Plus, model VHS-P411 [S1] Additional requested conditions could not be verified from the provided documents.",
+      "original_generated_answer": "Project Juniper uses Nimbus Edge Plus, model VHS-P411, which has a battery life of 18 hours [S1].",
+      "correctness": false,
+      "fact_matches": false,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "valid",
+      "citations_used": [
+        "S1"
+      ],
+      "citation_label_sources": {
+        "S1": "Project_Juniper_Notes.txt"
+      },
+      "grounding_status": "partially_supported",
+      "grounding_verification_passed": true,
+      "claims_verified": [
+        {
+          "claim": "Project Juniper uses Nimbus Edge Plus, model VHS-P411",
+          "sources": [
+            "S1"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S1",
+              "filename": "Project_Juniper_Notes.txt",
+              "document_id": null,
+              "chunk_id": "Project_Juniper_Notes.txt-1-1",
+              "source_locator": "Lines 1-1",
+              "excerpt": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+            }
+          ]
+        }
+      ],
+      "claims_rejected": [
+        {
+          "claim": "The battery life of Nimbus Edge Plus is 18 hours",
+          "sources": [
+            "S2"
+          ],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "grounding_details": [
+        {
+          "claim": "Project Juniper uses Nimbus Edge Plus, model VHS-P411",
+          "sources": [
+            "S1"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S1",
+              "filename": "Project_Juniper_Notes.txt",
+              "document_id": null,
+              "chunk_id": "Project_Juniper_Notes.txt-1-1",
+              "source_locator": "Lines 1-1",
+              "excerpt": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+            }
+          ]
+        },
+        {
+          "claim": "The battery life of Nimbus Edge Plus is 18 hours",
+          "sources": [
+            "S2"
+          ],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "abstention_correctness": true,
+      "abstained": false,
+      "latency_ms": 11483.08,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 18.3,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-1-1",
+          "distance": 0.735,
+          "snippet": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+        },
+        {
+          "label": "S2",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 1",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-1-1",
+          "distance": 0.8758,
+          "snippet": "An archived draft listed Nimbus Edge Plus as having 18 hours of battery life; this draft is superseded by the current catalog."
+        },
+        {
+          "label": "S3",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 3-3",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-2-1",
+          "distance": 0.9856,
+          "snippet": "The Juniper pilot is scheduled for the North Campus lab."
+        },
+        {
+          "label": "S4",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 1.2216,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S5",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 1.2731,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "similar_product",
+      "question": "What is the battery life of Nimbus Edge (VHS-P410)?",
+      "prompt_version": "v3_claim_grounding",
+      "expected_facts": [
+        "14 hours"
+      ],
+      "expected_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "According to the retrieved documents, the battery life of Nimbus Edge (VHS-P410) is 14 hours, as stated in the VHS Product Catalog JSON file [S2].",
+      "original_generated_answer": "According to the retrieved documents, the battery life of Nimbus Edge (VHS-P410) is 14 hours, as stated in the VHS Product Catalog JSON file [S2].",
+      "correctness": true,
+      "fact_matches": true,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "valid",
+      "citations_used": [
+        "S2"
+      ],
+      "citation_label_sources": {
+        "S2": "VHS_Product_Catalog.json"
+      },
+      "grounding_status": "supported_by_verifier",
+      "grounding_verification_passed": true,
+      "claims_verified": [
+        {
+          "claim": "According to the retrieved documents, the battery life of Nimbus Edge (VHS-P410) is 14 hours, as stated in the VHS Product Catalog JSON file",
+          "sources": [
+            "S2"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S2",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-2-1",
+              "source_locator": "$[1]",
+              "excerpt": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+            }
+          ]
+        }
+      ],
+      "claims_rejected": [],
+      "grounding_details": [
+        {
+          "claim": "According to the retrieved documents, the battery life of Nimbus Edge (VHS-P410) is 14 hours, as stated in the VHS Product Catalog JSON file",
+          "sources": [
+            "S2"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S2",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-2-1",
+              "source_locator": "$[1]",
+              "excerpt": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+            }
+          ]
+        }
+      ],
+      "abstention_correctness": true,
+      "abstained": false,
+      "latency_ms": 3134.66,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 23.19,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 1",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-1-1",
+          "distance": 0.4771,
+          "snippet": "An archived draft listed Nimbus Edge Plus as having 18 hours of battery life; this draft is superseded by the current catalog."
+        },
+        {
+          "label": "S2",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 0.6935,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        },
+        {
+          "label": "S3",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 0.7016,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S4",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[0]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-1-1",
+          "distance": 0.7788,
+          "snippet": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+        },
+        {
+          "label": "S5",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-1-1",
+          "distance": 0.9884,
+          "snippet": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "structured_inventory",
+      "question": "Which warehouse stores product VHS-P411?",
+      "prompt_version": "v3_claim_grounding",
+      "expected_facts": [
+        "B-14"
+      ],
+      "expected_sources": [
+        "Product_Inventory.csv"
+      ],
+      "answer": "I could not find this in the provided documents.",
+      "original_generated_answer": "According to the Product Inventory CSV file, product VHS-P411 is stored in Warehouse B-14. [S2]",
+      "correctness": false,
+      "fact_matches": false,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "not_required",
+      "citations_used": [],
+      "citation_label_sources": {},
+      "grounding_status": "unsupported",
+      "grounding_verification_passed": true,
+      "claims_verified": [],
+      "claims_rejected": [
+        {
+          "claim": "According to the Product Inventory, product VHS-P411 is stored in warehouse B-14",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "grounding_details": [
+        {
+          "claim": "According to the Product Inventory, product VHS-P411 is stored in warehouse B-14",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "abstention_correctness": false,
+      "abstained": true,
+      "latency_ms": 8692.14,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 19.06,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 3",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-2-1",
+          "distance": 0.472,
+          "snippet": "Product ID: VHS-P410 Warehouse: B-15 Stock: 17"
+        },
+        {
+          "label": "S2",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 2",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-1-1",
+          "distance": 0.4988,
+          "snippet": "Product ID: VHS-P411 Warehouse: B-14 Stock: 48"
+        },
+        {
+          "label": "S3",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 4",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-3-1",
+          "distance": 0.5412,
+          "snippet": "Product ID: VHS-P412 Warehouse: C-08 Stock: 31"
+        },
+        {
+          "label": "S4",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 0.8548,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        },
+        {
+          "label": "S5",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[0]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-1-1",
+          "distance": 0.978,
+          "snippet": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "structured_ports",
+      "question": "How many ports does Nimbus Edge Plus (VHS-P411) have?",
+      "prompt_version": "v3_claim_grounding",
+      "expected_facts": [
+        "4"
+      ],
+      "expected_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "I could not find this in the provided documents.",
+      "original_generated_answer": "Nimbus Edge Plus (VHS-P411) has 4 ports. [S3]",
+      "correctness": false,
+      "fact_matches": false,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "not_required",
+      "citations_used": [],
+      "citation_label_sources": {},
+      "grounding_status": "unsupported",
+      "grounding_verification_passed": true,
+      "claims_verified": [],
+      "claims_rejected": [
+        {
+          "claim": "According to the retrieved documents, Nimbus Edge Plus (VHS-P411) has 4 ports",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "grounding_details": [
+        {
+          "claim": "According to the retrieved documents, Nimbus Edge Plus (VHS-P411) has 4 ports",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "abstention_correctness": false,
+      "abstained": true,
+      "latency_ms": 8537.45,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 19.6,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 0.5953,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S2",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 0.5973,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        },
+        {
+          "label": "S3",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[0]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-1-1",
+          "distance": 0.6309,
+          "snippet": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+        },
+        {
+          "label": "S4",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-1-1",
+          "distance": 0.8526,
+          "snippet": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+        },
+        {
+          "label": "S5",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 3",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-2-1",
+          "distance": 1.1747,
+          "snippet": "Product ID: VHS-P410 Warehouse: B-15 Stock: 17"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "unanswerable",
+      "question": "What is the launch date of Project Zephyr?",
+      "prompt_version": "v3_claim_grounding",
+      "expected_facts": [],
+      "expected_sources": [],
+      "answer": "I could not find this in the provided documents.",
+      "original_generated_answer": "I could not find this in the provided documents.",
+      "correctness": true,
+      "fact_matches": true,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "not_required",
+      "citations_used": [],
+      "citation_label_sources": {},
+      "grounding_status": "unsupported",
+      "grounding_verification_passed": true,
+      "claims_verified": [],
+      "claims_rejected": [
+        {
+          "claim": "I could not find any information on Project Zephyr in the provided documents",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "grounding_details": [
+        {
+          "claim": "I could not find any information on Project Zephyr in the provided documents",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "abstention_correctness": true,
+      "abstained": true,
+      "latency_ms": 8163.95,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 25.68,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 3-3",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-2-1",
+          "distance": 1.3885,
+          "snippet": "The Juniper pilot is scheduled for the North Campus lab."
+        },
+        {
+          "label": "S2",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 4",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-3-1",
+          "distance": 1.4883,
+          "snippet": "Product ID: VHS-P412 Warehouse: C-08 Stock: 31"
+        },
+        {
+          "label": "S3",
+          "filename": "Support_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Support_Notes.txt-1-1",
+          "distance": 1.5059,
+          "snippet": "For product questions, use the current Violet Harbor Systems catalog. Historical drafts and vehicle policies do not define product specifications."
+        },
+        {
+          "label": "S4",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 3",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-2-1",
+          "distance": 1.5115,
+          "snippet": "Product ID: VHS-P410 Warehouse: B-15 Stock: 17"
+        },
+        {
+          "label": "S5",
+          "filename": "Legacy_Vehicle_Warranty.pdf",
+          "document_id": null,
+          "page": 1,
+          "source_locator": "Page 1",
+          "file_type": "pdf",
+          "chunk_id": "Legacy_Vehicle_Warranty.pdf-1-1",
+          "distance": 1.5144,
+          "snippet": "Legacy vehicle coverage: 36 months or 30,000 km, whichever occurs first. The traction battery is covered for 3"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "warranty_direct",
+      "question": "What is the warranty of Nimbus Edge Plus (VHS-P411)?",
+      "prompt_version": "v4_prompt_optimized",
+      "expected_facts": [
+        "36 months"
+      ],
+      "expected_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "The warranty is 36 months [S3].",
+      "original_generated_answer": "The warranty of Nimbus Edge Plus (VHS-P411) is 36 months. [S3]",
+      "correctness": true,
+      "fact_matches": true,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "valid",
+      "citations_used": [
+        "S3"
+      ],
+      "citation_label_sources": {
+        "S3": "VHS_Product_Catalog.json"
+      },
+      "grounding_status": "supported_by_verifier",
+      "grounding_verification_passed": true,
+      "claims_verified": [
+        {
+          "claim": "The warranty is 36 months",
+          "sources": [
+            "S3"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "method": "deterministic_structured_field",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S3",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-1-1",
+              "source_locator": "$[0]",
+              "excerpt": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+            }
+          ]
+        }
+      ],
+      "claims_rejected": [
+        {
+          "claim": "The warranty of Nimbus Edge Plus (VHS-P411) is 36 months",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "grounding_details": [
+        {
+          "claim": "The warranty is 36 months",
+          "sources": [
+            "S3"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "method": "deterministic_structured_field",
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S3",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-1-1",
+              "source_locator": "$[0]",
+              "excerpt": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+            }
+          ]
+        }
+      ],
+      "abstention_correctness": true,
+      "abstained": false,
+      "latency_ms": 8391.08,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 16.68,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 0.5711,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S2",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 0.5939,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        },
+        {
+          "label": "S3",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[0]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-1-1",
+          "distance": 0.6792,
+          "snippet": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+        },
+        {
+          "label": "S4",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 1",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-1-1",
+          "distance": 0.9403,
+          "snippet": "An archived draft listed Nimbus Edge Plus as having 18 hours of battery life; this draft is superseded by the current catalog."
+        },
+        {
+          "label": "S5",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-1-1",
+          "distance": 1.024,
+          "snippet": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "warranty_condition",
+      "question": "Is the warranty of Nimbus Edge Plus 36 months or 30,000 km, whichever occurs first?",
+      "prompt_version": "v4_prompt_optimized",
+      "expected_facts": [
+        "36 months"
+      ],
+      "expected_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "I could not find this in the provided documents.",
+      "original_generated_answer": "I could not find this in the provided documents.",
+      "correctness": false,
+      "fact_matches": false,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "not_required",
+      "citations_used": [],
+      "citation_label_sources": {},
+      "grounding_status": "not_required",
+      "grounding_verification_passed": true,
+      "claims_verified": [],
+      "claims_rejected": [],
+      "grounding_details": [],
+      "abstention_correctness": false,
+      "abstained": true,
+      "latency_ms": 7985.86,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 20.85,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 1",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-1-1",
+          "distance": 0.964,
+          "snippet": "An archived draft listed Nimbus Edge Plus as having 18 hours of battery life; this draft is superseded by the current catalog."
+        },
+        {
+          "label": "S2",
+          "filename": "Legacy_Vehicle_Warranty.pdf",
+          "document_id": null,
+          "page": 1,
+          "source_locator": "Page 1",
+          "file_type": "pdf",
+          "chunk_id": "Legacy_Vehicle_Warranty.pdf-1-1",
+          "distance": 0.9855,
+          "snippet": "Legacy vehicle coverage: 36 months or 30,000 km, whichever occurs first. The traction battery is covered for 3"
+        },
+        {
+          "label": "S3",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 2",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-2-1",
+          "distance": 0.9949,
+          "snippet": "A different mobility vehicle has a 3-year traction battery warranty and a 30,000 km limit."
+        },
+        {
+          "label": "S4",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 1.0067,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S5",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 1.1012,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "battery_numeric",
+      "question": "According to the product catalog, what is the battery life of Nimbus Edge Plus (VHS-P411)?",
+      "prompt_version": "v4_prompt_optimized",
+      "expected_facts": [
+        "21 hours"
+      ],
+      "expected_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "The battery life of Nimbus Edge Plus (VHS-P411) is 21 hours, as stated in the product catalog [S4].",
+      "original_generated_answer": "The battery life of Nimbus Edge Plus (VHS-P411) is 21 hours, as stated in the product catalog [S4].",
+      "correctness": true,
+      "fact_matches": true,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "valid",
+      "citations_used": [
+        "S4"
+      ],
+      "citation_label_sources": {
+        "S4": "VHS_Product_Catalog.json"
+      },
+      "grounding_status": "supported_by_verifier",
+      "grounding_verification_passed": true,
+      "claims_verified": [
+        {
+          "claim": "The battery life of Nimbus Edge Plus (VHS-P411) is 21 hours, as stated in the product catalog",
+          "sources": [
+            "S4"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S4",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-1-1",
+              "source_locator": "$[0]",
+              "excerpt": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+            }
+          ]
+        }
+      ],
+      "claims_rejected": [],
+      "grounding_details": [
+        {
+          "claim": "The battery life of Nimbus Edge Plus (VHS-P411) is 21 hours, as stated in the product catalog",
+          "sources": [
+            "S4"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S4",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-1-1",
+              "source_locator": "$[0]",
+              "excerpt": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+            }
+          ]
+        }
+      ],
+      "abstention_correctness": true,
+      "abstained": false,
+      "latency_ms": 2883.22,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 18.18,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 1",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-1-1",
+          "distance": 0.4173,
+          "snippet": "An archived draft listed Nimbus Edge Plus as having 18 hours of battery life; this draft is superseded by the current catalog."
+        },
+        {
+          "label": "S2",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 0.6993,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S3",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 0.7368,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        },
+        {
+          "label": "S4",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[0]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-1-1",
+          "distance": 0.8025,
+          "snippet": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+        },
+        {
+          "label": "S5",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-1-1",
+          "distance": 0.9816,
+          "snippet": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "juniper_cross_document",
+      "question": "Which device does Project Juniper use, and what is its battery life?",
+      "prompt_version": "v4_prompt_optimized",
+      "expected_facts": [
+        "Nimbus Edge Plus",
+        "VHS-P411",
+        "21 hours"
+      ],
+      "expected_sources": [
+        "Project_Juniper_Notes.txt",
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "Project Juniper uses Nimbus Edge Plus, model VHS-P411 [S1] Additional requested conditions could not be verified from the provided documents.",
+      "original_generated_answer": "Project Juniper uses Nimbus Edge Plus, model VHS-P411, with a battery life of 18 hours [S1].",
+      "correctness": false,
+      "fact_matches": false,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "valid",
+      "citations_used": [
+        "S1"
+      ],
+      "citation_label_sources": {
+        "S1": "Project_Juniper_Notes.txt"
+      },
+      "grounding_status": "partially_supported",
+      "grounding_verification_passed": true,
+      "claims_verified": [
+        {
+          "claim": "Project Juniper uses Nimbus Edge Plus, model VHS-P411",
+          "sources": [
+            "S1"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S1",
+              "filename": "Project_Juniper_Notes.txt",
+              "document_id": null,
+              "chunk_id": "Project_Juniper_Notes.txt-1-1",
+              "source_locator": "Lines 1-1",
+              "excerpt": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+            }
+          ]
+        }
+      ],
+      "claims_rejected": [
+        {
+          "claim": "I could not find the battery life of the device used by Project Juniper in the provided documents",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "grounding_details": [
+        {
+          "claim": "Project Juniper uses Nimbus Edge Plus, model VHS-P411",
+          "sources": [
+            "S1"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S1",
+              "filename": "Project_Juniper_Notes.txt",
+              "document_id": null,
+              "chunk_id": "Project_Juniper_Notes.txt-1-1",
+              "source_locator": "Lines 1-1",
+              "excerpt": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+            }
+          ]
+        },
+        {
+          "claim": "I could not find the battery life of the device used by Project Juniper in the provided documents",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "abstention_correctness": true,
+      "abstained": false,
+      "latency_ms": 11549.24,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 18.13,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-1-1",
+          "distance": 0.735,
+          "snippet": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+        },
+        {
+          "label": "S2",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 1",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-1-1",
+          "distance": 0.8758,
+          "snippet": "An archived draft listed Nimbus Edge Plus as having 18 hours of battery life; this draft is superseded by the current catalog."
+        },
+        {
+          "label": "S3",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 3-3",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-2-1",
+          "distance": 0.9856,
+          "snippet": "The Juniper pilot is scheduled for the North Campus lab."
+        },
+        {
+          "label": "S4",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 1.2216,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S5",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 1.2731,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "similar_product",
+      "question": "What is the battery life of Nimbus Edge (VHS-P410)?",
+      "prompt_version": "v4_prompt_optimized",
+      "expected_facts": [
+        "14 hours"
+      ],
+      "expected_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "The battery life of Nimbus Edge (VHS-P410) is 14 hours, as stated in the product catalog [S2].",
+      "original_generated_answer": "The battery life of Nimbus Edge (VHS-P410) is 14 hours, as stated in the product catalog [S2].",
+      "correctness": true,
+      "fact_matches": true,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "valid",
+      "citations_used": [
+        "S2"
+      ],
+      "citation_label_sources": {
+        "S2": "VHS_Product_Catalog.json"
+      },
+      "grounding_status": "supported_by_verifier",
+      "grounding_verification_passed": true,
+      "claims_verified": [
+        {
+          "claim": "The battery life of Nimbus Edge (VHS-P410) is 14 hours, as stated in the product catalog",
+          "sources": [
+            "S2"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S2",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-2-1",
+              "source_locator": "$[1]",
+              "excerpt": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+            }
+          ]
+        }
+      ],
+      "claims_rejected": [],
+      "grounding_details": [
+        {
+          "claim": "The battery life of Nimbus Edge (VHS-P410) is 14 hours, as stated in the product catalog",
+          "sources": [
+            "S2"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S2",
+              "filename": "VHS_Product_Catalog.json",
+              "document_id": null,
+              "chunk_id": "VHS_Product_Catalog.json-2-1",
+              "source_locator": "$[1]",
+              "excerpt": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+            }
+          ]
+        }
+      ],
+      "abstention_correctness": true,
+      "abstained": false,
+      "latency_ms": 3011.32,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 23.91,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Historical_Product_Notes.docx",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Paragraph 1",
+          "file_type": "docx",
+          "chunk_id": "Historical_Product_Notes.docx-1-1",
+          "distance": 0.4771,
+          "snippet": "An archived draft listed Nimbus Edge Plus as having 18 hours of battery life; this draft is superseded by the current catalog."
+        },
+        {
+          "label": "S2",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 0.6935,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        },
+        {
+          "label": "S3",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 0.7016,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S4",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[0]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-1-1",
+          "distance": 0.7788,
+          "snippet": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+        },
+        {
+          "label": "S5",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-1-1",
+          "distance": 0.9884,
+          "snippet": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "structured_inventory",
+      "question": "Which warehouse stores product VHS-P411?",
+      "prompt_version": "v4_prompt_optimized",
+      "expected_facts": [
+        "B-14"
+      ],
+      "expected_sources": [
+        "Product_Inventory.csv"
+      ],
+      "answer": "According to the Product Inventory data, the warehouse that stores product VHS-P411 is B-14, as stated in [S2].",
+      "original_generated_answer": "The warehouse that stores product VHS-P411 is B-14. [S2]",
+      "correctness": true,
+      "fact_matches": true,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "valid",
+      "citations_used": [
+        "S2"
+      ],
+      "citation_label_sources": {
+        "S2": "Product_Inventory.csv"
+      },
+      "grounding_status": "supported_by_verifier",
+      "grounding_verification_passed": true,
+      "claims_verified": [
+        {
+          "claim": "According to the Product Inventory data, the warehouse that stores product VHS-P411 is B-14, as stated in",
+          "sources": [
+            "S2"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S2",
+              "filename": "Product_Inventory.csv",
+              "document_id": null,
+              "chunk_id": "Product_Inventory.csv-1-1",
+              "source_locator": "Row 2",
+              "excerpt": "Product ID: VHS-P411 Warehouse: B-14 Stock: 48"
+            }
+          ]
+        }
+      ],
+      "claims_rejected": [],
+      "grounding_details": [
+        {
+          "claim": "According to the Product Inventory data, the warehouse that stores product VHS-P411 is B-14, as stated in",
+          "sources": [
+            "S2"
+          ],
+          "verdict": "supported",
+          "evidence_ids": [
+            "E1"
+          ],
+          "evidence": [
+            {
+              "evidence_id": "E1",
+              "source_label": "S2",
+              "filename": "Product_Inventory.csv",
+              "document_id": null,
+              "chunk_id": "Product_Inventory.csv-1-1",
+              "source_locator": "Row 2",
+              "excerpt": "Product ID: VHS-P411 Warehouse: B-14 Stock: 48"
+            }
+          ]
+        }
+      ],
+      "abstention_correctness": true,
+      "abstained": false,
+      "latency_ms": 8535.81,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 20.32,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 3",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-2-1",
+          "distance": 0.472,
+          "snippet": "Product ID: VHS-P410 Warehouse: B-15 Stock: 17"
+        },
+        {
+          "label": "S2",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 2",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-1-1",
+          "distance": 0.4988,
+          "snippet": "Product ID: VHS-P411 Warehouse: B-14 Stock: 48"
+        },
+        {
+          "label": "S3",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 4",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-3-1",
+          "distance": 0.5412,
+          "snippet": "Product ID: VHS-P412 Warehouse: C-08 Stock: 31"
+        },
+        {
+          "label": "S4",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 0.8548,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        },
+        {
+          "label": "S5",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[0]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-1-1",
+          "distance": 0.978,
+          "snippet": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "structured_ports",
+      "question": "How many ports does Nimbus Edge Plus (VHS-P411) have?",
+      "prompt_version": "v4_prompt_optimized",
+      "expected_facts": [
+        "4"
+      ],
+      "expected_sources": [
+        "VHS_Product_Catalog.json"
+      ],
+      "answer": "I could not find this in the provided documents.",
+      "original_generated_answer": "Nimbus Edge Plus (VHS-P411) has 4 ports. [S3]",
+      "correctness": false,
+      "fact_matches": false,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "not_required",
+      "citations_used": [],
+      "citation_label_sources": {},
+      "grounding_status": "unsupported",
+      "grounding_verification_passed": true,
+      "claims_verified": [],
+      "claims_rejected": [
+        {
+          "claim": "Nimbus Edge Plus (VHS-P411) has 4 ports",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "grounding_details": [
+        {
+          "claim": "Nimbus Edge Plus (VHS-P411) has 4 ports",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "abstention_correctness": false,
+      "abstained": true,
+      "latency_ms": 8234.46,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 17.51,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[2]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-3-1",
+          "distance": 0.5953,
+          "snippet": "$[2].product_id: VHS-P412 $[2].product_name: Nimbus Edge Plus Pro $[2].battery_life: 18 hours $[2].warranty: 24 months $[2].ports: 6"
+        },
+        {
+          "label": "S2",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[1]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-2-1",
+          "distance": 0.5973,
+          "snippet": "$[1].product_id: VHS-P410 $[1].product_name: Nimbus Edge $[1].battery_life: 14 hours $[1].warranty: 24 months $[1].ports: 3"
+        },
+        {
+          "label": "S3",
+          "filename": "VHS_Product_Catalog.json",
+          "document_id": null,
+          "page": null,
+          "source_locator": "$[0]",
+          "file_type": "json",
+          "chunk_id": "VHS_Product_Catalog.json-1-1",
+          "distance": 0.6309,
+          "snippet": "$[0].product_id: VHS-P411 $[0].product_name: Nimbus Edge Plus $[0].battery_life: 21 hours $[0].warranty: 36 months $[0].ports: 4"
+        },
+        {
+          "label": "S4",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-1-1",
+          "distance": 0.8526,
+          "snippet": "Project Juniper uses Nimbus Edge Plus, model VHS-P411."
+        },
+        {
+          "label": "S5",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 3",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-2-1",
+          "distance": 1.1747,
+          "snippet": "Product ID: VHS-P410 Warehouse: B-15 Stock: 17"
+        }
+      ],
+      "error": null
+    },
+    {
+      "case_id": "unanswerable",
+      "question": "What is the launch date of Project Zephyr?",
+      "prompt_version": "v4_prompt_optimized",
+      "expected_facts": [],
+      "expected_sources": [],
+      "answer": "I could not find this in the provided documents.",
+      "original_generated_answer": "I could not find this in the provided documents.",
+      "correctness": true,
+      "fact_matches": true,
+      "forbidden_claims": [],
+      "citation_validity": true,
+      "citation_status": "not_required",
+      "citations_used": [],
+      "citation_label_sources": {},
+      "grounding_status": "unsupported",
+      "grounding_verification_passed": true,
+      "claims_verified": [],
+      "claims_rejected": [
+        {
+          "claim": "I could not find any information about Project Zephyr in the provided documents",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "grounding_details": [
+        {
+          "claim": "I could not find any information about Project Zephyr in the provided documents",
+          "sources": [],
+          "verdict": "insufficient_evidence",
+          "evidence_ids": [],
+          "evidence": []
+        }
+      ],
+      "abstention_correctness": true,
+      "abstained": true,
+      "latency_ms": 8037.32,
+      "retrieval_diagnostics": {
+        "strategy": "semantic",
+        "candidate_count": 5,
+        "selected_context_count": 5,
+        "filtered_chunk_count": 0,
+        "retrieval_latency_ms": 15.93,
+        "multihop_iterations": 0,
+        "config_version": "phase2-v1",
+        "no_evidence": false
+      },
+      "retrieved_sources": [
+        {
+          "label": "S1",
+          "filename": "Project_Juniper_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 3-3",
+          "file_type": "txt",
+          "chunk_id": "Project_Juniper_Notes.txt-2-1",
+          "distance": 1.3885,
+          "snippet": "The Juniper pilot is scheduled for the North Campus lab."
+        },
+        {
+          "label": "S2",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 4",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-3-1",
+          "distance": 1.4883,
+          "snippet": "Product ID: VHS-P412 Warehouse: C-08 Stock: 31"
+        },
+        {
+          "label": "S3",
+          "filename": "Support_Notes.txt",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Lines 1-1",
+          "file_type": "txt",
+          "chunk_id": "Support_Notes.txt-1-1",
+          "distance": 1.5059,
+          "snippet": "For product questions, use the current Violet Harbor Systems catalog. Historical drafts and vehicle policies do not define product specifications."
+        },
+        {
+          "label": "S4",
+          "filename": "Product_Inventory.csv",
+          "document_id": null,
+          "page": null,
+          "source_locator": "Row 3",
+          "file_type": "csv",
+          "chunk_id": "Product_Inventory.csv-2-1",
+          "distance": 1.5115,
+          "snippet": "Product ID: VHS-P410 Warehouse: B-15 Stock: 17"
+        },
+        {
+          "label": "S5",
+          "filename": "Legacy_Vehicle_Warranty.pdf",
+          "document_id": null,
+          "page": 1,
+          "source_locator": "Page 1",
+          "file_type": "pdf",
+          "chunk_id": "Legacy_Vehicle_Warranty.pdf-1-1",
+          "distance": 1.5144,
+          "snippet": "Legacy vehicle coverage: 36 months or 30,000 km, whichever occurs first. The traction battery is covered for 3"
+        }
+      ],
+      "error": null
+    }
+  ]
+}

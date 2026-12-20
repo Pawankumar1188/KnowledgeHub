@@ -1,0 +1,8 @@
+Metric,Baseline,Improved,Difference
+Hit Rate@5,1.0,1.0,0.0
+Recall@5,1.0,1.0,0.0
+Precision@5,0.5641025641025641,0.5641025641025641,0.0
+MRR,0.9423076923076923,0.9423076923076923,0.0
+Cross-document evidence coverage,1.0,1.0,0.0
+False rejection rate,0.0,0.0,0.0
+Average retrieval latency (ms),17.293625001912005,20.180812498438172,2.887187496526167

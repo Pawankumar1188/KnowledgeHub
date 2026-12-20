@@ -1,0 +1,2891 @@
+{
+  "strategy": "Stage 2A retrieval",
+  "dataset_version": "stage2b-v1",
+  "evaluated_queries": 40,
+  "corpus_chunks": 23,
+  "split_metrics": {
+    "tuning": {
+      "document_level": true,
+      "answerable_query_count": 23,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.5434782608695652,
+      "mrr": 1.0,
+      "correct_source_retrieval_rate": 1.0,
+      "cross_document_evidence_coverage": 1.0,
+      "cross_document_query_count": 2,
+      "irrelevant_context_rate": 0.28695652173913055,
+      "no_evidence_detection_rate": 0.0,
+      "false_rejection_rate": 0.0,
+      "average_latency_ms": 20.646837499346777,
+      "median_latency_ms": 19.826850002573337
+    },
+    "heldout": {
+      "document_level": true,
+      "answerable_query_count": 13,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.5641025641025641,
+      "mrr": 0.9423076923076923,
+      "correct_source_retrieval_rate": 1.0,
+      "cross_document_evidence_coverage": 1.0,
+      "cross_document_query_count": 3,
+      "irrelevant_context_rate": 0.30769230769230776,
+      "no_evidence_detection_rate": 0.0,
+      "false_rejection_rate": 0.0,
+      "average_latency_ms": 20.180812498438172,
+      "median_latency_ms": 19.375800002308097
+    }
+  },
+  "per_query": [
+    {
+      "id": "q01",
+      "split": "tuning",
+      "category": "direct",
+      "question": "What is the standard annual leave allowance?",
+      "required_sources": [
+        "policy.pdf"
+      ],
+      "required_locators": [
+        "Page 1"
+      ],
+      "retrieved_sources": [
+        "policy.pdf",
+        "employees.csv",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Page 1",
+        "Row 2",
+        "$[0]",
+        "$[2]",
+        "Row 3"
+      ],
+      "fixed_k5_sources": [
+        "policy.pdf",
+        "employees.csv",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 947,
+      "raw_distances": [
+        0.8229707479476929,
+        1.6296231746673584,
+        1.6821949481964111,
+        1.7024558782577515,
+        1.7136170864105225
+      ],
+      "raw_source_distances": [
+        {
+          "source": "policy.pdf",
+          "squared_l2": 0.8229707479476929
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.6296231746673584
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.6821949481964111
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.7024558782577515
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.7136170864105225
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.8,
+      "latency_ms": 17.883799999253824,
+      "strategy": "improved"
+    },
+    {
+      "id": "q02",
+      "split": "tuning",
+      "category": "direct",
+      "question": "How long is the standard equipment warranty?",
+      "required_sources": [
+        "policy.pdf"
+      ],
+      "required_locators": [
+        "Page 1"
+      ],
+      "retrieved_sources": [
+        "policy.pdf",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Page 1",
+        "$[2]",
+        "$[1]",
+        "$[0]",
+        "$[3]"
+      ],
+      "fixed_k5_sources": [
+        "policy.pdf",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 953,
+      "raw_distances": [
+        0.7128031253814697,
+        1.4508521556854248,
+        1.4511303901672363,
+        1.4688451290130615,
+        1.4878857135772705
+      ],
+      "raw_source_distances": [
+        {
+          "source": "policy.pdf",
+          "squared_l2": 0.7128031253814697
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.4508521556854248
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.4511303901672363
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.4688451290130615
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.4878857135772705
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.8,
+      "latency_ms": 20.53699998941738,
+      "strategy": "improved"
+    },
+    {
+      "id": "q03",
+      "split": "tuning",
+      "category": "direct",
+      "question": "What is the reimbursement limit for home office equipment?",
+      "required_sources": [
+        "policy.pdf"
+      ],
+      "required_locators": [
+        "Page 1"
+      ],
+      "retrieved_sources": [
+        "policy.pdf",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Page 1",
+        "$[1]",
+        "$[2]",
+        "$[0]",
+        "$[3]"
+      ],
+      "fixed_k5_sources": [
+        "policy.pdf",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 953,
+      "raw_distances": [
+        0.756399393081665,
+        1.5668182373046875,
+        1.566947102546692,
+        1.5783863067626953,
+        1.5832109451293945
+      ],
+      "raw_source_distances": [
+        {
+          "source": "policy.pdf",
+          "squared_l2": 0.756399393081665
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.5668182373046875
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.566947102546692
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.5783863067626953
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.5832109451293945
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.8,
+      "latency_ms": 19.367000000784174,
+      "strategy": "improved"
+    },
+    {
+      "id": "q04",
+      "split": "tuning",
+      "category": "paraphrase",
+      "question": "How many vacation days does a full-time employee get each year?",
+      "required_sources": [
+        "policy.pdf"
+      ],
+      "required_locators": [
+        "Page 1"
+      ],
+      "retrieved_sources": [
+        "policy.pdf",
+        "projects.txt",
+        "employees.csv"
+      ],
+      "retrieved_locators": [
+        "Page 1",
+        "Lines 3-3",
+        "Row 3",
+        "Row 2",
+        "Row 5"
+      ],
+      "fixed_k5_sources": [
+        "policy.pdf",
+        "projects.txt",
+        "employees.csv"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 888,
+      "raw_distances": [
+        1.0529565811157227,
+        1.661492109298706,
+        1.7449183464050293,
+        1.7647701501846313,
+        1.777422547340393
+      ],
+      "raw_source_distances": [
+        {
+          "source": "policy.pdf",
+          "squared_l2": 1.0529565811157227
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.661492109298706
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.7449183464050293
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.7647701501846313
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.777422547340393
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.8,
+      "latency_ms": 18.381100002443418,
+      "strategy": "improved"
+    },
+    {
+      "id": "q05",
+      "split": "tuning",
+      "category": "identifier",
+      "question": "Which department is assigned to employee E-1042?",
+      "required_sources": [
+        "employees.csv"
+      ],
+      "required_locators": [
+        "Row 2"
+      ],
+      "retrieved_sources": [
+        "employees.csv",
+        "support.docx"
+      ],
+      "retrieved_locators": [
+        "Row 5",
+        "Row 3",
+        "Row 2",
+        "Row 4",
+        "Paragraph 5"
+      ],
+      "fixed_k5_sources": [
+        "employees.csv",
+        "support.docx"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 657,
+      "raw_distances": [
+        1.1819109916687012,
+        1.1939219236373901,
+        1.2231042385101318,
+        1.2892885208129883,
+        1.3929152488708496
+      ],
+      "raw_source_distances": [
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.1819109916687012
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.1939219236373901
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.2231042385101318
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.2892885208129883
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.3929152488708496
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 17.38429999386426,
+      "strategy": "improved"
+    },
+    {
+      "id": "q06",
+      "split": "tuning",
+      "category": "identifier",
+      "question": "Find the manager for badge E-2088.",
+      "required_sources": [
+        "employees.csv"
+      ],
+      "required_locators": [
+        "Row 3"
+      ],
+      "retrieved_sources": [
+        "employees.csv",
+        "support.docx"
+      ],
+      "retrieved_locators": [
+        "Row 3",
+        "Row 5",
+        "Row 2",
+        "Row 4",
+        "Paragraph 5"
+      ],
+      "fixed_k5_sources": [
+        "employees.csv",
+        "support.docx"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 657,
+      "raw_distances": [
+        1.2019380331039429,
+        1.3189189434051514,
+        1.3449935913085938,
+        1.3937054872512817,
+        1.4956014156341553
+      ],
+      "raw_source_distances": [
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.2019380331039429
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.3189189434051514
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.3449935913085938
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.3937054872512817
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.4956014156341553
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 19.858799991197884,
+      "strategy": "improved"
+    },
+    {
+      "id": "q07",
+      "split": "tuning",
+      "category": "numerical",
+      "question": "What is the salary band midpoint for E-3191?",
+      "required_sources": [
+        "employees.csv"
+      ],
+      "required_locators": [
+        "Row 4"
+      ],
+      "retrieved_sources": [
+        "employees.csv",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Row 3",
+        "Row 4",
+        "Row 2",
+        "Row 5",
+        "$[0]"
+      ],
+      "fixed_k5_sources": [
+        "employees.csv",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 694,
+      "raw_distances": [
+        0.9751046895980835,
+        0.992508590221405,
+        1.040771484375,
+        1.0463248491287231,
+        1.3848347663879395
+      ],
+      "raw_source_distances": [
+        {
+          "source": "employees.csv",
+          "squared_l2": 0.9751046895980835
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 0.992508590221405
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.040771484375
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.0463248491287231
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.3848347663879395
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 18.231800000648946,
+      "strategy": "improved"
+    },
+    {
+      "id": "q08",
+      "split": "tuning",
+      "category": "structured",
+      "question": "What location is listed for employee E-4407?",
+      "required_sources": [
+        "employees.csv"
+      ],
+      "required_locators": [
+        "Row 5"
+      ],
+      "retrieved_sources": [
+        "employees.csv",
+        "projects.txt"
+      ],
+      "retrieved_locators": [
+        "Row 3",
+        "Row 5",
+        "Row 4",
+        "Row 2",
+        "Lines 3-3"
+      ],
+      "fixed_k5_sources": [
+        "employees.csv",
+        "projects.txt"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 631,
+      "raw_distances": [
+        0.9982441067695618,
+        1.010717749595642,
+        1.1029138565063477,
+        1.105381965637207,
+        1.3648732900619507
+      ],
+      "raw_source_distances": [
+        {
+          "source": "employees.csv",
+          "squared_l2": 0.9982441067695618
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.010717749595642
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.1029138565063477
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.105381965637207
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.3648732900619507
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 29.901300003984943,
+      "strategy": "improved"
+    },
+    {
+      "id": "q09",
+      "split": "tuning",
+      "category": "identifier",
+      "question": "What is the battery life of product VHS-P411?",
+      "required_sources": [
+        "products.json"
+      ],
+      "required_locators": [
+        "$[0]"
+      ],
+      "retrieved_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "retrieved_locators": [
+        "$[2]",
+        "$[1]",
+        "$[3]",
+        "$[0]",
+        "Lines 1-1"
+      ],
+      "fixed_k5_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 614,
+      "raw_distances": [
+        0.9519107341766357,
+        1.036969542503357,
+        1.068678855895996,
+        1.089176893234253,
+        1.1998642683029175
+      ],
+      "raw_source_distances": [
+        {
+          "source": "products.json",
+          "squared_l2": 0.9519107341766357
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.036969542503357
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.068678855895996
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.089176893234253
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.1998642683029175
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 18.86099998955615,
+      "strategy": "improved"
+    },
+    {
+      "id": "q10",
+      "split": "tuning",
+      "category": "identifier",
+      "question": "Give the warranty period for VHS-P412.",
+      "required_sources": [
+        "products.json"
+      ],
+      "required_locators": [
+        "$[1]"
+      ],
+      "retrieved_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "retrieved_locators": [
+        "$[2]",
+        "Lines 5-5",
+        "$[1]",
+        "$[3]",
+        "$[0]"
+      ],
+      "fixed_k5_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 618,
+      "raw_distances": [
+        1.0344291925430298,
+        1.1480387449264526,
+        1.1591825485229492,
+        1.1780221462249756,
+        1.18055260181427
+      ],
+      "raw_source_distances": [
+        {
+          "source": "products.json",
+          "squared_l2": 1.0344291925430298
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.1480387449264526
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.1591825485229492
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.1780221462249756
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.18055260181427
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 19.106199993984774,
+      "strategy": "improved"
+    },
+    {
+      "id": "q11",
+      "split": "tuning",
+      "category": "similar_entities",
+      "question": "What is the battery life for Nimbus Edge (VHS-P410), not Edge Plus?",
+      "required_sources": [
+        "products.json"
+      ],
+      "required_locators": [
+        "$[2]"
+      ],
+      "retrieved_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "retrieved_locators": [
+        "$[1]",
+        "$[2]",
+        "$[3]",
+        "$[0]",
+        "Lines 9-9"
+      ],
+      "fixed_k5_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 657,
+      "raw_distances": [
+        0.7413475513458252,
+        0.7804437875747681,
+        0.8741762638092041,
+        0.8765689134597778,
+        0.9877166152000427
+      ],
+      "raw_source_distances": [
+        {
+          "source": "products.json",
+          "squared_l2": 0.7413475513458252
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 0.7804437875747681
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 0.8741762638092041
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 0.8765689134597778
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.9877166152000427
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 22.301399993011728,
+      "strategy": "improved"
+    },
+    {
+      "id": "q12",
+      "split": "tuning",
+      "category": "numerical",
+      "question": "How many ports does the Nimbus Edge Plus have?",
+      "required_sources": [
+        "products.json"
+      ],
+      "required_locators": [
+        "$[0]"
+      ],
+      "retrieved_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "retrieved_locators": [
+        "$[1]",
+        "$[0]",
+        "$[2]",
+        "$[3]",
+        "Lines 9-9"
+      ],
+      "fixed_k5_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 657,
+      "raw_distances": [
+        0.8285679221153259,
+        0.9190242290496826,
+        0.9289716482162476,
+        0.9404619932174683,
+        1.0842190980911255
+      ],
+      "raw_source_distances": [
+        {
+          "source": "products.json",
+          "squared_l2": 0.8285679221153259
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 0.9190242290496826
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 0.9289716482162476
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 0.9404619932174683
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.0842190980911255
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 21.83159999549389,
+      "strategy": "improved"
+    },
+    {
+      "id": "q13",
+      "split": "tuning",
+      "category": "structured",
+      "question": "Which supplier provides inventory item INV-7003?",
+      "required_sources": [
+        "inventory.xlsx"
+      ],
+      "required_locators": [
+        "Sheet: Inventory, Row: 4"
+      ],
+      "retrieved_sources": [
+        "inventory.xlsx",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Sheet: Inventory, Row: 3",
+        "Sheet: Inventory, Row: 4",
+        "Sheet: Inventory, Row: 2",
+        "Sheet: Inventory, Row: 5",
+        "$[1]"
+      ],
+      "fixed_k5_sources": [
+        "inventory.xlsx",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 546,
+      "raw_distances": [
+        0.7222903370857239,
+        0.753420889377594,
+        0.7883149981498718,
+        0.8776021003723145,
+        1.3014330863952637
+      ],
+      "raw_source_distances": [
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.7222903370857239
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.753420889377594
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.7883149981498718
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.8776021003723145
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.3014330863952637
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 19.434400004683994,
+      "strategy": "improved"
+    },
+    {
+      "id": "q14",
+      "split": "tuning",
+      "category": "identifier",
+      "question": "What quantity is recorded for SKU INV-7001?",
+      "required_sources": [
+        "inventory.xlsx"
+      ],
+      "required_locators": [
+        "Sheet: Inventory, Row: 2"
+      ],
+      "retrieved_sources": [
+        "inventory.xlsx",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Sheet: Inventory, Row: 4",
+        "Sheet: Inventory, Row: 3",
+        "Sheet: Inventory, Row: 2",
+        "Sheet: Inventory, Row: 5",
+        "$[0]"
+      ],
+      "fixed_k5_sources": [
+        "inventory.xlsx",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 542,
+      "raw_distances": [
+        0.7181157469749451,
+        0.7341970205307007,
+        0.7383687496185303,
+        0.797152042388916,
+        1.1599217653274536
+      ],
+      "raw_source_distances": [
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.7181157469749451
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.7341970205307007
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.7383687496185303
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.797152042388916
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.1599217653274536
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 23.557299995445646,
+      "strategy": "improved"
+    },
+    {
+      "id": "q15",
+      "split": "tuning",
+      "category": "numerical",
+      "question": "How many units of INV-7004 are in stock?",
+      "required_sources": [
+        "inventory.xlsx"
+      ],
+      "required_locators": [
+        "Sheet: Inventory, Row: 5"
+      ],
+      "retrieved_sources": [
+        "inventory.xlsx",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Sheet: Inventory, Row: 4",
+        "Sheet: Inventory, Row: 2",
+        "Sheet: Inventory, Row: 3",
+        "Sheet: Inventory, Row: 5",
+        "$[1]"
+      ],
+      "fixed_k5_sources": [
+        "inventory.xlsx",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 546,
+      "raw_distances": [
+        0.8587321043014526,
+        0.8824728727340698,
+        0.9053440093994141,
+        0.9609949588775635,
+        1.2921587228775024
+      ],
+      "raw_source_distances": [
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.8587321043014526
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.8824728727340698
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.9053440093994141
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.9609949588775635
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.2921587228775024
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 26.19340000092052,
+      "strategy": "improved"
+    },
+    {
+      "id": "q16",
+      "split": "tuning",
+      "category": "structured",
+      "question": "Which warehouse bin stores component INV-7002?",
+      "required_sources": [
+        "inventory.xlsx"
+      ],
+      "required_locators": [
+        "Sheet: Inventory, Row: 3"
+      ],
+      "retrieved_sources": [
+        "inventory.xlsx",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Sheet: Inventory, Row: 2",
+        "Sheet: Inventory, Row: 4",
+        "Sheet: Inventory, Row: 3",
+        "Sheet: Inventory, Row: 5",
+        "$[1]"
+      ],
+      "fixed_k5_sources": [
+        "inventory.xlsx",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 546,
+      "raw_distances": [
+        0.9009716510772705,
+        0.9139588475227356,
+        0.9528074860572815,
+        1.0309686660766602,
+        1.2598367929458618
+      ],
+      "raw_source_distances": [
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.9009716510772705
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.9139588475227356
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 0.9528074860572815
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.0309686660766602
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.2598367929458618
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 20.032699991133995,
+      "strategy": "improved"
+    },
+    {
+      "id": "q17",
+      "split": "tuning",
+      "category": "identifier",
+      "question": "What does error code ERR-208 mean?",
+      "required_sources": [
+        "support.docx"
+      ],
+      "required_locators": [
+        "Paragraph 2"
+      ],
+      "retrieved_sources": [
+        "support.docx"
+      ],
+      "retrieved_locators": [
+        "Paragraph 2",
+        "Paragraph 4",
+        "Paragraph 5",
+        "Paragraph 3",
+        "Paragraph 1"
+      ],
+      "fixed_k5_sources": [
+        "support.docx"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 531,
+      "raw_distances": [
+        0.7616641521453857,
+        0.8033719062805176,
+        0.9814144968986511,
+        1.5321149826049805,
+        1.562455654144287
+      ],
+      "raw_source_distances": [
+        {
+          "source": "support.docx",
+          "squared_l2": 0.7616641521453857
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 0.8033719062805176
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 0.9814144968986511
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.5321149826049805
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.562455654144287
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.0,
+      "latency_ms": 18.274600006407127,
+      "strategy": "improved"
+    },
+    {
+      "id": "q18",
+      "split": "tuning",
+      "category": "numerical",
+      "question": "What is the recommended cooling threshold in the technical guide?",
+      "required_sources": [
+        "support.docx"
+      ],
+      "required_locators": [
+        "Paragraph 3"
+      ],
+      "retrieved_sources": [
+        "support.docx",
+        "policy.pdf",
+        "inventory.xlsx"
+      ],
+      "retrieved_locators": [
+        "Paragraph 3",
+        "Paragraph 5",
+        "Page 1",
+        "Paragraph 2",
+        "Sheet: Inventory, Row: 4"
+      ],
+      "fixed_k5_sources": [
+        "support.docx",
+        "policy.pdf",
+        "inventory.xlsx"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 825,
+      "raw_distances": [
+        0.5391008853912354,
+        1.5691847801208496,
+        1.62592351436615,
+        1.6903396844863892,
+        1.768418550491333
+      ],
+      "raw_source_distances": [
+        {
+          "source": "support.docx",
+          "squared_l2": 0.5391008853912354
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.5691847801208496
+        },
+        {
+          "source": "policy.pdf",
+          "squared_l2": 1.62592351436615
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.6903396844863892
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.768418550491333
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.4,
+      "latency_ms": 18.463300002622418,
+      "strategy": "improved"
+    },
+    {
+      "id": "q19",
+      "split": "tuning",
+      "category": "paraphrase",
+      "question": "How should an operator recover when the sensor times out?",
+      "required_sources": [
+        "support.docx"
+      ],
+      "required_locators": [
+        "Paragraph 1"
+      ],
+      "retrieved_sources": [
+        "support.docx",
+        "policy.pdf"
+      ],
+      "retrieved_locators": [
+        "Paragraph 1",
+        "Paragraph 2",
+        "Paragraph 4",
+        "Paragraph 3",
+        "Page 1"
+      ],
+      "fixed_k5_sources": [
+        "support.docx",
+        "policy.pdf"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 823,
+      "raw_distances": [
+        0.8381081223487854,
+        1.378538966178894,
+        1.532273530960083,
+        1.570695400238037,
+        1.7364530563354492
+      ],
+      "raw_source_distances": [
+        {
+          "source": "support.docx",
+          "squared_l2": 0.8381081223487854
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.378538966178894
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.532273530960083
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.570695400238037
+        },
+        {
+          "source": "policy.pdf",
+          "squared_l2": 1.7364530563354492
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 22.96500001102686,
+      "strategy": "improved"
+    },
+    {
+      "id": "q20",
+      "split": "tuning",
+      "category": "identifier",
+      "question": "What is the fix for ERR-412?",
+      "required_sources": [
+        "support.docx"
+      ],
+      "required_locators": [
+        "Paragraph 4"
+      ],
+      "retrieved_sources": [
+        "support.docx",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Paragraph 4",
+        "Paragraph 2",
+        "Paragraph 1",
+        "Paragraph 5",
+        "$[2]"
+      ],
+      "fixed_k5_sources": [
+        "support.docx",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 547,
+      "raw_distances": [
+        0.8230637311935425,
+        1.1355817317962646,
+        1.2690534591674805,
+        1.3382593393325806,
+        1.5552796125411987
+      ],
+      "raw_source_distances": [
+        {
+          "source": "support.docx",
+          "squared_l2": 0.8230637311935425
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.1355817317962646
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.2690534591674805
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.3382593393325806
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.5552796125411987
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 22.59159999084659,
+      "strategy": "improved"
+    },
+    {
+      "id": "q21",
+      "split": "tuning",
+      "category": "direct",
+      "question": "Which device does Project Juniper use?",
+      "required_sources": [
+        "projects.txt"
+      ],
+      "required_locators": [
+        "Lines 1-1"
+      ],
+      "retrieved_sources": [
+        "projects.txt",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Lines 1-1",
+        "Lines 9-9",
+        "Lines 3-3",
+        "Lines 5-5",
+        "$[1]"
+      ],
+      "fixed_k5_sources": [
+        "projects.txt",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 436,
+      "raw_distances": [
+        0.44065767526626587,
+        0.661923885345459,
+        0.9044643640518188,
+        1.1194944381713867,
+        1.3669211864471436
+      ],
+      "raw_source_distances": [
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.44065767526626587
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.661923885345459
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.9044643640518188
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.1194944381713867
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.3669211864471436
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 19.931000002543442,
+      "strategy": "improved"
+    },
+    {
+      "id": "q22",
+      "split": "tuning",
+      "category": "cross_document",
+      "question": "Which device does Project Juniper use, and what is its battery life?",
+      "required_sources": [
+        "projects.txt",
+        "products.json"
+      ],
+      "required_locators": [
+        "Lines 1-1",
+        "$[0]"
+      ],
+      "retrieved_sources": [
+        "projects.txt",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Lines 1-1",
+        "Lines 9-9",
+        "Lines 3-3",
+        "$[1]",
+        "$[2]"
+      ],
+      "fixed_k5_sources": [
+        "projects.txt",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 511,
+      "raw_distances": [
+        0.6726140379905701,
+        0.8327311277389526,
+        1.00123929977417,
+        1.2469006776809692,
+        1.2651042938232422
+      ],
+      "raw_source_distances": [
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.6726140379905701
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.8327311277389526
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.00123929977417
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.2469006776809692
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.2651042938232422
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.0,
+      "latency_ms": 19.79490001394879,
+      "strategy": "improved"
+    },
+    {
+      "id": "q23",
+      "split": "tuning",
+      "category": "cross_document",
+      "question": "Which supplier stocks the Juniper device, and how many units are available?",
+      "required_sources": [
+        "projects.txt",
+        "inventory.xlsx"
+      ],
+      "required_locators": [
+        "Lines 1-1",
+        "Sheet: Inventory, Row: 2"
+      ],
+      "retrieved_sources": [
+        "projects.txt",
+        "inventory.xlsx"
+      ],
+      "retrieved_locators": [
+        "Lines 1-1",
+        "Lines 9-9",
+        "Lines 3-3",
+        "Sheet: Inventory, Row: 4",
+        "Sheet: Inventory, Row: 2"
+      ],
+      "fixed_k5_sources": [
+        "projects.txt",
+        "inventory.xlsx"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 433,
+      "raw_distances": [
+        0.8110359907150269,
+        0.8800230026245117,
+        1.0005120038986206,
+        1.1737186908721924,
+        1.1981627941131592
+      ],
+      "raw_source_distances": [
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.8110359907150269
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.8800230026245117
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.0005120038986206
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.1737186908721924
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.1981627941131592
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.0,
+      "latency_ms": 18.966600007843226,
+      "strategy": "improved"
+    },
+    {
+      "id": "q24",
+      "split": "tuning",
+      "category": "unanswerable",
+      "question": "What is the launch date of Project Zephyr?",
+      "required_sources": [],
+      "required_locators": [],
+      "retrieved_sources": [
+        "projects.txt",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Lines 3-3",
+        "Lines 9-9",
+        "$[3]",
+        "$[1]",
+        "$[2]"
+      ],
+      "fixed_k5_sources": [
+        "projects.txt",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 594,
+      "raw_distances": [
+        1.222139596939087,
+        1.5171728134155273,
+        1.5305781364440918,
+        1.5545806884765625,
+        1.5629849433898926
+      ],
+      "raw_source_distances": [
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.222139596939087
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.5171728134155273
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.5305781364440918
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.5545806884765625
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.5629849433898926
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 1.0,
+      "latency_ms": 21.674000003258698,
+      "strategy": "improved"
+    },
+    {
+      "id": "q25",
+      "split": "heldout",
+      "category": "direct",
+      "question": "What is the annual learning budget per employee?",
+      "required_sources": [
+        "policy.pdf"
+      ],
+      "required_locators": [
+        "Page 1"
+      ],
+      "retrieved_sources": [
+        "policy.pdf",
+        "projects.txt",
+        "employees.csv"
+      ],
+      "retrieved_locators": [
+        "Page 1",
+        "Lines 7-7",
+        "Row 2",
+        "Lines 3-3",
+        "Row 4"
+      ],
+      "fixed_k5_sources": [
+        "policy.pdf",
+        "projects.txt",
+        "employees.csv"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 795,
+      "raw_distances": [
+        1.0181885957717896,
+        1.5646427869796753,
+        1.5897753238677979,
+        1.6196019649505615,
+        1.640702486038208
+      ],
+      "raw_source_distances": [
+        {
+          "source": "policy.pdf",
+          "squared_l2": 1.0181885957717896
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.5646427869796753
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.5897753238677979
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.6196019649505615
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.640702486038208
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.8,
+      "latency_ms": 18.36899999761954,
+      "strategy": "improved"
+    },
+    {
+      "id": "q26",
+      "split": "heldout",
+      "category": "paraphrase",
+      "question": "What is the usual response time for an internal support request?",
+      "required_sources": [
+        "policy.pdf"
+      ],
+      "required_locators": [
+        "Page 1"
+      ],
+      "retrieved_sources": [
+        "policy.pdf",
+        "support.docx",
+        "projects.txt",
+        "employees.csv"
+      ],
+      "retrieved_locators": [
+        "Page 1",
+        "Paragraph 1",
+        "Lines 3-3",
+        "Row 3",
+        "Row 4"
+      ],
+      "fixed_k5_sources": [
+        "policy.pdf",
+        "support.docx",
+        "projects.txt",
+        "employees.csv"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 849,
+      "raw_distances": [
+        1.3502616882324219,
+        1.6200687885284424,
+        1.6534512042999268,
+        1.6686773300170898,
+        1.6767807006835938
+      ],
+      "raw_source_distances": [
+        {
+          "source": "policy.pdf",
+          "squared_l2": 1.3502616882324219
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.6200687885284424
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.6534512042999268
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.6686773300170898
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.6767807006835938
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.8,
+      "latency_ms": 18.5938999929931,
+      "strategy": "improved"
+    },
+    {
+      "id": "q27",
+      "split": "heldout",
+      "category": "identifier",
+      "question": "Who is the manager of employee E-1042?",
+      "required_sources": [
+        "employees.csv"
+      ],
+      "required_locators": [
+        "Row 2"
+      ],
+      "retrieved_sources": [
+        "employees.csv",
+        "projects.txt"
+      ],
+      "retrieved_locators": [
+        "Row 5",
+        "Row 3",
+        "Row 2",
+        "Row 4",
+        "Lines 9-9"
+      ],
+      "fixed_k5_sources": [
+        "employees.csv",
+        "projects.txt"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 653,
+      "raw_distances": [
+        1.0481104850769043,
+        1.066832423210144,
+        1.0906732082366943,
+        1.2321263551712036,
+        1.3762638568878174
+      ],
+      "raw_source_distances": [
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.0481104850769043
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.066832423210144
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.0906732082366943
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.2321263551712036
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.3762638568878174
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 18.076799999107607,
+      "strategy": "improved"
+    },
+    {
+      "id": "q28",
+      "split": "heldout",
+      "category": "numerical",
+      "question": "How many years has E-2088 worked here?",
+      "required_sources": [
+        "employees.csv"
+      ],
+      "required_locators": [
+        "Row 3"
+      ],
+      "retrieved_sources": [
+        "support.docx",
+        "projects.txt",
+        "policy.pdf",
+        "employees.csv"
+      ],
+      "retrieved_locators": [
+        "Paragraph 5",
+        "Lines 9-9",
+        "Page 1",
+        "Row 3",
+        "Paragraph 2"
+      ],
+      "fixed_k5_sources": [
+        "support.docx",
+        "projects.txt",
+        "policy.pdf",
+        "employees.csv"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 845,
+      "raw_distances": [
+        1.0099713802337646,
+        1.3053537607192993,
+        1.4067344665527344,
+        1.4482710361480713,
+        1.46139395236969
+      ],
+      "raw_source_distances": [
+        {
+          "source": "support.docx",
+          "squared_l2": 1.0099713802337646
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.3053537607192993
+        },
+        {
+          "source": "policy.pdf",
+          "squared_l2": 1.4067344665527344
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.4482710361480713
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.46139395236969
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.8,
+      "latency_ms": 23.730800006887875,
+      "strategy": "improved"
+    },
+    {
+      "id": "q29",
+      "split": "heldout",
+      "category": "identifier",
+      "question": "What is the weight of product VHS-P412?",
+      "required_sources": [
+        "products.json"
+      ],
+      "required_locators": [
+        "$[1]"
+      ],
+      "retrieved_sources": [
+        "products.json",
+        "inventory.xlsx",
+        "projects.txt"
+      ],
+      "retrieved_locators": [
+        "$[2]",
+        "$[3]",
+        "Sheet: Inventory, Row: 4",
+        "Lines 5-5",
+        "$[1]"
+      ],
+      "fixed_k5_sources": [
+        "products.json",
+        "inventory.xlsx",
+        "projects.txt"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 578,
+      "raw_distances": [
+        1.1325949430465698,
+        1.2140767574310303,
+        1.217008113861084,
+        1.2347420454025269,
+        1.2374207973480225
+      ],
+      "raw_source_distances": [
+        {
+          "source": "products.json",
+          "squared_l2": 1.1325949430465698
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.2140767574310303
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.217008113861084
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.2347420454025269
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.2374207973480225
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.4,
+      "latency_ms": 21.074599993880838,
+      "strategy": "improved"
+    },
+    {
+      "id": "q30",
+      "split": "heldout",
+      "category": "similar_entities",
+      "question": "Compare the warranty of VHS-P410 with VHS-P411; what is the warranty for VHS-P410?",
+      "required_sources": [
+        "products.json"
+      ],
+      "required_locators": [
+        "$[2]"
+      ],
+      "retrieved_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "retrieved_locators": [
+        "$[2]",
+        "$[1]",
+        "$[0]",
+        "Lines 9-9",
+        "$[3]"
+      ],
+      "fixed_k5_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 657,
+      "raw_distances": [
+        1.0333428382873535,
+        1.1430160999298096,
+        1.1733967065811157,
+        1.1943382024765015,
+        1.2008731365203857
+      ],
+      "raw_source_distances": [
+        {
+          "source": "products.json",
+          "squared_l2": 1.0333428382873535
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.1430160999298096
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.1733967065811157
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.1943382024765015
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.2008731365203857
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 23.259900000994094,
+      "strategy": "improved"
+    },
+    {
+      "id": "q31",
+      "split": "heldout",
+      "category": "structured",
+      "question": "What is the reorder point for INV-7003?",
+      "required_sources": [
+        "inventory.xlsx"
+      ],
+      "required_locators": [
+        "Sheet: Inventory, Row: 4"
+      ],
+      "retrieved_sources": [
+        "inventory.xlsx",
+        "support.docx"
+      ],
+      "retrieved_locators": [
+        "Sheet: Inventory, Row: 4",
+        "Sheet: Inventory, Row: 2",
+        "Sheet: Inventory, Row: 3",
+        "Sheet: Inventory, Row: 5",
+        "Paragraph 4"
+      ],
+      "fixed_k5_sources": [
+        "inventory.xlsx",
+        "support.docx"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 504,
+      "raw_distances": [
+        1.016998291015625,
+        1.072516918182373,
+        1.093609094619751,
+        1.1501097679138184,
+        1.4432024955749512
+      ],
+      "raw_source_distances": [
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.016998291015625
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.072516918182373
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.093609094619751
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.1501097679138184
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.4432024955749512
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 18.471100003807805,
+      "strategy": "improved"
+    },
+    {
+      "id": "q32",
+      "split": "heldout",
+      "category": "identifier",
+      "question": "Which diagnostic action is specified for ERR-208?",
+      "required_sources": [
+        "support.docx"
+      ],
+      "required_locators": [
+        "Paragraph 2"
+      ],
+      "retrieved_sources": [
+        "support.docx"
+      ],
+      "retrieved_locators": [
+        "Paragraph 5",
+        "Paragraph 2",
+        "Paragraph 4",
+        "Paragraph 1",
+        "Paragraph 3"
+      ],
+      "fixed_k5_sources": [
+        "support.docx"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 531,
+      "raw_distances": [
+        0.563784658908844,
+        1.0868635177612305,
+        1.2158116102218628,
+        1.452492594718933,
+        1.544392704963684
+      ],
+      "raw_source_distances": [
+        {
+          "source": "support.docx",
+          "squared_l2": 0.563784658908844
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.0868635177612305
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.2158116102218628
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.452492594718933
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.544392704963684
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.0,
+      "latency_ms": 26.364699995610863,
+      "strategy": "improved"
+    },
+    {
+      "id": "q33",
+      "split": "heldout",
+      "category": "cross_document",
+      "question": "Project Kestrel uses which product, and what is that product's warranty?",
+      "required_sources": [
+        "projects.txt",
+        "products.json"
+      ],
+      "required_locators": [
+        "Lines 5-5",
+        "$[1]"
+      ],
+      "retrieved_sources": [
+        "projects.txt",
+        "policy.pdf",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Lines 5-5",
+        "Lines 7-7",
+        "Lines 9-9",
+        "Page 1",
+        "$[1]"
+      ],
+      "fixed_k5_sources": [
+        "projects.txt",
+        "policy.pdf",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 746,
+      "raw_distances": [
+        0.8729597330093384,
+        0.9968540668487549,
+        1.3002488613128662,
+        1.3338565826416016,
+        1.4048837423324585
+      ],
+      "raw_source_distances": [
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.8729597330093384
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.9968540668487549
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.3002488613128662
+        },
+        {
+          "source": "policy.pdf",
+          "squared_l2": 1.3338565826416016
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.4048837423324585
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 20.28849998896476,
+      "strategy": "improved"
+    },
+    {
+      "id": "q34",
+      "split": "heldout",
+      "category": "cross_document",
+      "question": "Which supplier provides the product used by Project Kestrel, and what is its stock quantity?",
+      "required_sources": [
+        "projects.txt",
+        "inventory.xlsx"
+      ],
+      "required_locators": [
+        "Lines 5-5",
+        "Sheet: Inventory, Row: 3"
+      ],
+      "retrieved_sources": [
+        "projects.txt",
+        "inventory.xlsx"
+      ],
+      "retrieved_locators": [
+        "Lines 7-7",
+        "Lines 5-5",
+        "Sheet: Inventory, Row: 3",
+        "Sheet: Inventory, Row: 4",
+        "Sheet: Inventory, Row: 2"
+      ],
+      "fixed_k5_sources": [
+        "projects.txt",
+        "inventory.xlsx"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 411,
+      "raw_distances": [
+        0.8428146243095398,
+        0.9124239683151245,
+        1.0969364643096924,
+        1.1483664512634277,
+        1.1746464967727661
+      ],
+      "raw_source_distances": [
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.8428146243095398
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.9124239683151245
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.0969364643096924
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.1483664512634277
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.1746464967727661
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.0,
+      "latency_ms": 19.226000003982335,
+      "strategy": "improved"
+    },
+    {
+      "id": "q35",
+      "split": "heldout",
+      "category": "unanswerable",
+      "question": "What is the warranty of the Orion Quantum Tablet VHS-P999?",
+      "required_sources": [],
+      "required_locators": [],
+      "retrieved_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "retrieved_locators": [
+        "$[2]",
+        "$[1]",
+        "$[3]",
+        "$[0]",
+        "Lines 9-9"
+      ],
+      "fixed_k5_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 657,
+      "raw_distances": [
+        1.1476020812988281,
+        1.1799203157424927,
+        1.190272569656372,
+        1.24228835105896,
+        1.2593755722045898
+      ],
+      "raw_source_distances": [
+        {
+          "source": "products.json",
+          "squared_l2": 1.1476020812988281
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.1799203157424927
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.190272569656372
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.24228835105896
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.2593755722045898
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 1.0,
+      "latency_ms": 19.525600000633858,
+      "strategy": "improved"
+    },
+    {
+      "id": "q36",
+      "split": "heldout",
+      "category": "unanswerable",
+      "question": "What is employee E-9999's salary?",
+      "required_sources": [],
+      "required_locators": [],
+      "retrieved_sources": [
+        "employees.csv",
+        "products.json"
+      ],
+      "retrieved_locators": [
+        "Row 2",
+        "Row 3",
+        "Row 5",
+        "$[1]",
+        "$[2]"
+      ],
+      "fixed_k5_sources": [
+        "employees.csv",
+        "products.json"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 695,
+      "raw_distances": [
+        1.0815064907073975,
+        1.1417152881622314,
+        1.2769834995269775,
+        1.411262035369873,
+        1.4165806770324707
+      ],
+      "raw_source_distances": [
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.0815064907073975
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.1417152881622314
+        },
+        {
+          "source": "employees.csv",
+          "squared_l2": 1.2769834995269775
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.411262035369873
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.4165806770324707
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 1.0,
+      "latency_ms": 18.450599993229844,
+      "strategy": "improved"
+    },
+    {
+      "id": "q37",
+      "split": "heldout",
+      "category": "unanswerable",
+      "question": "What is the resolution procedure for error ERR-999?",
+      "required_sources": [],
+      "required_locators": [],
+      "retrieved_sources": [
+        "support.docx"
+      ],
+      "retrieved_locators": [
+        "Paragraph 4",
+        "Paragraph 2",
+        "Paragraph 1",
+        "Paragraph 5",
+        "Paragraph 3"
+      ],
+      "fixed_k5_sources": [
+        "support.docx"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 531,
+      "raw_distances": [
+        1.1001583337783813,
+        1.319267988204956,
+        1.4588391780853271,
+        1.4686402082443237,
+        1.5241814851760864
+      ],
+      "raw_source_distances": [
+        {
+          "source": "support.docx",
+          "squared_l2": 1.1001583337783813
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.319267988204956
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.4588391780853271
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.4686402082443237
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.5241814851760864
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 1.0,
+      "latency_ms": 20.89420000265818,
+      "strategy": "improved"
+    },
+    {
+      "id": "q38",
+      "split": "heldout",
+      "category": "paraphrase",
+      "question": "At what temperature should cooling checks begin?",
+      "required_sources": [
+        "support.docx"
+      ],
+      "required_locators": [
+        "Paragraph 3"
+      ],
+      "retrieved_sources": [
+        "support.docx",
+        "policy.pdf"
+      ],
+      "retrieved_locators": [
+        "Paragraph 3",
+        "Paragraph 5",
+        "Paragraph 2",
+        "Paragraph 4",
+        "Page 1"
+      ],
+      "fixed_k5_sources": [
+        "support.docx",
+        "policy.pdf"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 827,
+      "raw_distances": [
+        0.5274938941001892,
+        1.6916265487670898,
+        1.6989647150039673,
+        1.7204923629760742,
+        1.7226346731185913
+      ],
+      "raw_source_distances": [
+        {
+          "source": "support.docx",
+          "squared_l2": 0.5274938941001892
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.6916265487670898
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.6989647150039673
+        },
+        {
+          "source": "support.docx",
+          "squared_l2": 1.7204923629760742
+        },
+        {
+          "source": "policy.pdf",
+          "squared_l2": 1.7226346731185913
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 18.114199992851354,
+      "strategy": "improved"
+    },
+    {
+      "id": "q39",
+      "split": "heldout",
+      "category": "numerical",
+      "question": "How many hours can Nimbus Edge Plus run on one charge?",
+      "required_sources": [
+        "products.json"
+      ],
+      "required_locators": [
+        "$[0]"
+      ],
+      "retrieved_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "retrieved_locators": [
+        "$[1]",
+        "$[2]",
+        "$[0]",
+        "$[3]",
+        "Lines 9-9"
+      ],
+      "fixed_k5_sources": [
+        "products.json",
+        "projects.txt"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 657,
+      "raw_distances": [
+        1.0362275838851929,
+        1.1159791946411133,
+        1.1461632251739502,
+        1.1575356721878052,
+        1.4750308990478516
+      ],
+      "raw_source_distances": [
+        {
+          "source": "products.json",
+          "squared_l2": 1.0362275838851929
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.1159791946411133
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.1461632251739502
+        },
+        {
+          "source": "products.json",
+          "squared_l2": 1.1575356721878052
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.4750308990478516
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.2,
+      "latency_ms": 18.777299992507324,
+      "strategy": "improved"
+    },
+    {
+      "id": "q40",
+      "split": "heldout",
+      "category": "cross_document",
+      "question": "What device does Juniper use and which bin contains that device in inventory?",
+      "required_sources": [
+        "projects.txt",
+        "inventory.xlsx"
+      ],
+      "required_locators": [
+        "Lines 1-1",
+        "Sheet: Inventory, Row: 2"
+      ],
+      "retrieved_sources": [
+        "projects.txt",
+        "inventory.xlsx"
+      ],
+      "retrieved_locators": [
+        "Lines 1-1",
+        "Lines 9-9",
+        "Lines 3-3",
+        "Sheet: Inventory, Row: 2",
+        "Sheet: Inventory, Row: 4"
+      ],
+      "fixed_k5_sources": [
+        "projects.txt",
+        "inventory.xlsx"
+      ],
+      "selected_chunk_count": 5,
+      "selected_context_chars": 433,
+      "raw_distances": [
+        0.7640407681465149,
+        0.8436446189880371,
+        1.0772141218185425,
+        1.2483723163604736,
+        1.249226450920105
+      ],
+      "raw_source_distances": [
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.7640407681465149
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 0.8436446189880371
+        },
+        {
+          "source": "projects.txt",
+          "squared_l2": 1.0772141218185425
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.2483723163604736
+        },
+        {
+          "source": "inventory.xlsx",
+          "squared_l2": 1.249226450920105
+        }
+      ],
+      "no_evidence_detected": false,
+      "irrelevant_context_rate": 0.0,
+      "latency_ms": 19.675800009281375,
+      "strategy": "improved"
+    }
+  ],
+  "configuration": {
+    "candidate_count": 5,
+    "final_context_count": 5,
+    "relevance_cutoff": null,
+    "max_context_chars": 3000,
+    "hybrid_enabled": false,
+    "max_multihop_iterations": 0,
+    "version": "phase2-v1"
+  },
+  "selection_score_on_tuning_only": 1.4282608695652175,
+  "tuning_grid_count": 27,
+  "distance_metric": "squared L2",
+  "distance_distribution": {
+    "metric": "squared L2; lower is closer",
+    "tuning_only": true,
+    "relevant_chunk_distances": {
+      "count": 82,
+      "min": 0.44065767526626587,
+      "median": 0.9869615435600281,
+      "max": 1.6903396844863892
+    },
+    "irrelevant_chunk_distances": {
+      "count": 38,
+      "min": 0.9877166152000427,
+      "median": 1.5238754749298096,
+      "max": 1.777422547340393
+    }
+  },
+  "category_metrics": {
+    "tuning": {
+      "cross_document": {
+        "query_count": 2,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 2,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 1.0,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 1.0,
+          "cross_document_query_count": 2,
+          "irrelevant_context_rate": 0.0,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 19.38075001089601,
+          "median_latency_ms": 19.38075001089601
+        }
+      },
+      "direct": {
+        "query_count": 4,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 4,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4583333333333333,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.6500000000000001,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 19.429699997999705,
+          "median_latency_ms": 19.649000001663808
+        }
+      },
+      "identifier": {
+        "query_count": 7,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 7,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.5714285714285714,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.17142857142857143,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 19.94768570875749,
+          "median_latency_ms": 19.106199993984774
+        }
+      },
+      "numerical": {
+        "query_count": 4,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 4,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.4583333333333333,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.25,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 21.180024999921443,
+          "median_latency_ms": 20.147449999058153
+        }
+      },
+      "paraphrase": {
+        "query_count": 2,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 2,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.41666666666666663,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.5,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 20.67305000673514,
+          "median_latency_ms": 20.67305000673514
+        }
+      },
+      "similar_entities": {
+        "query_count": 1,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 1,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.5,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.2,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 22.301399993011728,
+          "median_latency_ms": 22.301399993011728
+        }
+      },
+      "structured": {
+        "query_count": 3,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 3,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.5,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.20000000000000004,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 23.122799999934312,
+          "median_latency_ms": 20.032699991133995
+        }
+      },
+      "unanswerable": {
+        "query_count": 1,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 0,
+          "hit_rate_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "correct_source_retrieval_rate": 0.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.0,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 21.674000003258698,
+          "median_latency_ms": 21.674000003258698
+        }
+      }
+    },
+    "heldout": {
+      "cross_document": {
+        "query_count": 3,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 3,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.8888888888888888,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 1.0,
+          "cross_document_query_count": 3,
+          "irrelevant_context_rate": 0.06666666666666667,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 19.730100000742823,
+          "median_latency_ms": 19.675800009281375
+        }
+      },
+      "direct": {
+        "query_count": 1,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 1,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.3333333333333333,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.8,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 18.36899999761954,
+          "median_latency_ms": 18.36899999761954
+        }
+      },
+      "identifier": {
+        "query_count": 3,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 3,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.611111111111111,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.20000000000000004,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 21.838699996199768,
+          "median_latency_ms": 21.074599993880838
+        }
+      },
+      "numerical": {
+        "query_count": 2,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 2,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.375,
+          "mrr": 0.625,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.5,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 21.2540499996976,
+          "median_latency_ms": 21.2540499996976
+        }
+      },
+      "paraphrase": {
+        "query_count": 2,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 2,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.375,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.5,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 18.354049992922228,
+          "median_latency_ms": 18.354049992922228
+        }
+      },
+      "similar_entities": {
+        "query_count": 1,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 1,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.5,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.2,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 23.259900000994094,
+          "median_latency_ms": 23.259900000994094
+        }
+      },
+      "structured": {
+        "query_count": 1,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 1,
+          "hit_rate_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.5,
+          "mrr": 1.0,
+          "correct_source_retrieval_rate": 1.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.2,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 18.471100003807805,
+          "median_latency_ms": 18.471100003807805
+        }
+      },
+      "unanswerable": {
+        "query_count": 3,
+        "metrics": {
+          "document_level": true,
+          "answerable_query_count": 0,
+          "hit_rate_at_k": 0.0,
+          "recall_at_k": 0.0,
+          "precision_at_k": 0.0,
+          "mrr": 0.0,
+          "correct_source_retrieval_rate": 0.0,
+          "cross_document_evidence_coverage": 0.0,
+          "cross_document_query_count": 0,
+          "irrelevant_context_rate": 0.0,
+          "no_evidence_detection_rate": 0.0,
+          "false_rejection_rate": 0.0,
+          "average_latency_ms": 19.623466665507294,
+          "median_latency_ms": 19.525600000633858
+        }
+      }
+    }
+  },
+  "cutoff_trials_tuning_only": [
+    {
+      "cutoff_squared_l2": 0.9877166152000427,
+      "score": 0.5195652173913043,
+      "recall_at_k": 0.7391304347826086,
+      "irrelevant_context_rate": 0.008695652173913044,
+      "false_rejection_rate": 0.21739130434782608
+    },
+    {
+      "cutoff_squared_l2": 1.1355817317962646,
+      "score": 0.7782608695652173,
+      "recall_at_k": 0.8695652173913043,
+      "irrelevant_context_rate": 0.017391304347826087,
+      "false_rejection_rate": 0.08695652173913043
+    },
+    {
+      "cutoff_squared_l2": 1.2892885208129883,
+      "score": 1.4869565217391305,
+      "recall_at_k": 1.0,
+      "irrelevant_context_rate": 0.05217391304347826,
+      "false_rejection_rate": 0.0
+    }
+  ]
+}
