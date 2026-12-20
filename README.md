@@ -26,16 +26,7 @@ Captured from the project running locally (FastAPI + Ollama + Groq) on the ficti
 
 ![Ask Your Docs: evidence panel listing the cited source and its passage](docs/screenshots/chat-evidence-panel.png)
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/landing.png" alt="KnowledgeHub landing page"></td>
-    <td width="50%"><img src="docs/screenshots/login.png" alt="Sign-in page with password login and demo workspace option"></td>
-  </tr>
-  <tr>
-    <td align="center">Landing page</td>
-    <td align="center">Sign-in, with a read-only demo workspace option</td>
-  </tr>
-</table>
+
 
 ## Features
 
