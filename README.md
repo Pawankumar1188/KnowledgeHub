@@ -242,7 +242,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest tests -q
 ```
 
-**Latest result: 86 passed in 8.96 s** (Python 3.11.5, Windows). The suite uses temporary directories and a temporary auth database and needs no network, Ollama or Groq. The frontend production build (`npm run build`) also passes.
+**Latest result: 89 passed in 10.38 s** (Python 3.11.5, Windows). The suite uses temporary directories and a temporary auth database and needs no network, Ollama or Groq. The frontend production build (`npm run build`) also passes.
 
 `tests/phase*_*.py` are live or manual scripts that pytest does not collect. They need local models, and some need a Groq key. For example:
 
@@ -275,6 +275,15 @@ Recorded run (`reports/knowledge_base_retrieval.json`, chunking `format_chunks_v
 The two newly refused questions name identifiers that occur in no document. The two without identifiers still reach the model, which must abstain. Nearest cosine distances overlap (answerable up to 0.619, unanswerable from 0.523), so no distance cut-off is set: any value would also drop real answers. The set is small, and every answerable case was already found before the change.
 
 The `format_chunks_v3` PDF cleanup (repeated headers kept once, wrapped table rows merged; 46 → 40 chunks) left these figures unchanged with current settings: evidence hits 20/20 on both versions; identifier follow-up searches fell from 17 to 11 questions; the nearest unanswerable distance moved from 0.523 to 0.548. Its main effect, complete table rows as evidence, is not measured by this retrieval-only set.
+
+Small end-to-end evaluation through the configured provider (8 questions in `tests/fixtures/end_to_end_gold.json`: policy text, a PDF table, a CSV row, an identifier, linked facts and two unanswerable questions). It caps provider requests (`--max-calls`, default 60), pauses between questions, stops at the first rate-limit error and saves after every question, so it fits the Groq free tier. `--dry-run` checks the harness without any provider request. Avoid running it on a demo day: a used-up daily limit makes the API return 503 until it resets.
+
+```powershell
+python evaluate_end_to_end.py --dry-run
+python evaluate_end_to_end.py
+```
+
+Its report is written to `reports/end_to_end_evaluation.json`; no result has been recorded yet.
 
 Historical prompt comparison (`reports/prompt_comparison.*`), measured on the earlier MiniLM + Ollama stack, 8 questions:
 

@@ -1,0 +1,22 @@
+{
+  "version": "end-to-end-gold-v1",
+  "description": "Eight questions over the four fictional sample documents, one or two per question type, for a small end-to-end run through the configured generation provider. Each expected fact lists acceptable spellings; an answer is correct when every fact appears in it (case and spacing ignored). Unanswerable cases are correct only when the system abstains.",
+  "cases": [
+    {"id": "ns_claims", "kind": "policy_prose", "question": "When must travel expense claims be submitted?",
+     "expected_facts": [["30 calendar days", "30 days"]], "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf"},
+    {"id": "ns_remote_notice", "kind": "policy_prose", "question": "How far in advance must a remote work day be requested?",
+     "expected_facts": [["48 hours"]], "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf"},
+    {"id": "ns_metro_hotel", "kind": "pdf_table", "question": "What is the hotel reimbursement limit per night in metro cities?",
+     "expected_facts": [["6,500", "6500"]], "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf"},
+    {"id": "mt_sneha_score", "kind": "csv_row", "question": "What was Sneha Patel's assessment score?",
+     "expected_facts": [["710"]], "expected_file": "Meridian_Employee_Training.csv"},
+    {"id": "lb_c102_score", "kind": "identifier", "question": "What score did candidate LB-C102 get, and did they pass?",
+     "expected_facts": [["648"], ["fail"]], "expected_file": "LumenBridge_Enterprise_Test_Dossier.pdf"},
+    {"id": "aq_harborlight_device", "kind": "linked_facts", "question": "Which device does Project Harborlight use, and what is its warranty?",
+     "expected_facts": [["Beacon Track X"], ["30 months"]], "expected_file": "AsterQuay_Operations_Handbook.pdf"},
+    {"id": "un_unknown_employee", "kind": "unanswerable_identifier", "question": "What is employee MS-E999's assessment score?",
+     "expected_facts": [], "expected_file": null},
+    {"id": "un_ceo_salary", "kind": "unanswerable", "question": "What is the CEO's annual salary?",
+     "expected_facts": [], "expected_file": null}
+  ]
+}
