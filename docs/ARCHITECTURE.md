@@ -127,7 +127,7 @@ The frontend holds no secrets. In development, Vite proxies `/api` to `http://12
 | `duplicate_detection.py` | Content-hash manifest so the same file is not indexed twice. |
 | `indexing.py` | Embeds chunks and writes them into the active ChromaDB collection. |
 | `embeddings.py` | Embedding adapters: Ollama Qwen3 (default) or legacy Sentence Transformers. |
-| `retrieval.py`, `retrieval_config.py` | Candidate retrieval with environment-overridable limits; optional hybrid and multi-hop (off by default). |
+| `retrieval.py`, `retrieval_config.py` | Candidate retrieval with environment-overridable limits: exact identifier search with early abstention, and bounded identifier follow-up (2 by default). |
 | `context_selection.py` | Deduplicates and budgets retrieved passages for the prompt. |
 | `prompt_versions.py` | Registry of prompt versions; `v4_prompt_optimized` is the default. |
 | `rag_service.py` | Orchestrates retrieve → prompt → generate → validate citations → verify claims; builds the response. |
@@ -169,7 +169,9 @@ sequenceDiagram
 ## 5. RAG question-answering workflow
 
 1. `POST /chat/ask` validates the question with `guardrails.validate_question`.
-2. `retrieval` embeds the question and fetches up to 10 candidates from ChromaDB.
+2. `retrieval` embeds the question and fetches up to 10 candidates from ChromaDB. Identifiers named in the
+   question are also searched exactly (none found anywhere → empty context and abstention), and identifiers in
+   the strongest evidence are followed up once each.
 3. `context_selection` keeps up to 6 complete chunks within a 14,000-character budget, each labelled `S1…Sn`.
 4. `prompt_versions` builds the prompt and `llm_service` calls the generation provider (Groq by default).
 5. `citation_validation` checks that cited labels exist among the retrieved sources.
@@ -219,6 +221,7 @@ sequenceDiagram
 - `tests/phase*_*.py` are live or manual scripts. Pytest does not collect them; they need local models
   and, for generation, a Groq key.
 - `evaluate.py` compares prompt versions; `evaluate_final_stack.py` evaluates the Qwen + Groq stack on a
-  synthetic six-format fixture (`--retrieval-only` skips generation).
+  synthetic six-format fixture (`--retrieval-only` skips generation); `evaluate_knowledge_base.py` runs a
+  24-question retrieval-only check against the local knowledge base.
 - Results are kept in `reports/`. The final-stack run measured retrieval only (source hit rate 1.0 on 6
   synthetic documents); end-to-end answer quality for Groq has not been measured.

@@ -1,0 +1,664 @@
+{
+  "generated_at": "2026-12-20T17:11:23+00:00",
+  "evaluation": "retrieval-only, local knowledge base, no generation",
+  "fixture": "tests\\fixtures\\knowledge_base_gold.json",
+  "fixture_version": "knowledge-base-gold-v1",
+  "collection": "company_knowledge_qwen3_embedding_4b_format_chunks_v2",
+  "collection_chunks": 46,
+  "previous": {
+    "config": {
+      "candidate_count": 5,
+      "context_count": 5,
+      "followup_hops": 0,
+      "exact_id_search": false
+    },
+    "evidence_hit_rate": 1.0,
+    "hits": "20/20",
+    "unanswerable_with_no_context": "0/4",
+    "nearest_distance_answerable": {
+      "min": 0.1836,
+      "mean": 0.335,
+      "max": 0.619
+    },
+    "nearest_distance_unanswerable": {
+      "min": 0.3723,
+      "mean": 0.512,
+      "max": 0.6703
+    },
+    "cases": [
+      {
+        "id": "ns_hours",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.3934,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_remote_days",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.3196,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_remote_notice",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.1993,
+        "strategy": "semantic",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_mfa",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.4806,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_metro_hotel",
+        "kind": "table_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.1836,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_meals",
+        "kind": "table_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.2379,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_claims",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.1909,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_learning",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.1999,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_owner",
+        "kind": "table_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.2772,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_effective",
+        "kind": "table_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.2555,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "mt_sneha_score",
+        "kind": "structured_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.454,
+        "strategy": "semantic",
+        "selected_files": [
+          "Meridian_Employee_Training.csv"
+        ]
+      },
+      {
+        "id": "mt_e102_course",
+        "kind": "identifier_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.4207,
+        "strategy": "semantic",
+        "selected_files": [
+          "Meridian_Employee_Training.csv"
+        ]
+      },
+      {
+        "id": "mt_vikram_dept",
+        "kind": "structured_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.619,
+        "strategy": "semantic",
+        "selected_files": [
+          "Meridian_Employee_Training.csv",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "lb_c102_score",
+        "kind": "identifier_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.4663,
+        "strategy": "semantic",
+        "selected_files": [
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Meridian_Employee_Training.csv"
+        ]
+      },
+      {
+        "id": "lb_cedar_battery",
+        "kind": "cross_record",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.3521,
+        "strategy": "semantic",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "lb_pass_mark",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.2672,
+        "strategy": "semantic",
+        "selected_files": [
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Meridian_Employee_Training.csv"
+        ]
+      },
+      {
+        "id": "aq_leave",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.255,
+        "strategy": "semantic",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "aq_case_314",
+        "kind": "identifier_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.4456,
+        "strategy": "semantic",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "aq_harborlight_warranty",
+        "kind": "cross_record",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.3176,
+        "strategy": "semantic",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "aq_warehouse_remote",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.3638,
+        "strategy": "semantic",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "un_unknown_employee",
+        "kind": "unanswerable_identifier",
+        "answerable": false,
+        "hit": false,
+        "no_context": false,
+        "nearest_distance": 0.3723,
+        "strategy": "semantic",
+        "selected_files": [
+          "Meridian_Employee_Training.csv"
+        ]
+      },
+      {
+        "id": "un_unknown_case",
+        "kind": "unanswerable_identifier",
+        "answerable": false,
+        "hit": false,
+        "no_context": false,
+        "nearest_distance": 0.4822,
+        "strategy": "semantic",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Meridian_Employee_Training.csv",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "un_ceo_salary",
+        "kind": "unanswerable",
+        "answerable": false,
+        "hit": false,
+        "no_context": false,
+        "nearest_distance": 0.5233,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "un_stock_price",
+        "kind": "unanswerable",
+        "answerable": false,
+        "hit": false,
+        "no_context": false,
+        "nearest_distance": 0.6703,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      }
+    ]
+  },
+  "current": {
+    "config": {
+      "candidate_count": 10,
+      "context_count": 6,
+      "followup_hops": 2,
+      "exact_id_search": true
+    },
+    "evidence_hit_rate": 1.0,
+    "hits": "20/20",
+    "unanswerable_with_no_context": "2/4",
+    "nearest_distance_answerable": {
+      "min": 0.1836,
+      "mean": 0.3331,
+      "max": 0.619
+    },
+    "nearest_distance_unanswerable": {
+      "min": 0.5233,
+      "mean": 0.5968,
+      "max": 0.6703
+    },
+    "cases": [
+      {
+        "id": "ns_hours",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.3934,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_remote_days",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.3196,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_remote_notice",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.1993,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_mfa",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.4427,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_metro_hotel",
+        "kind": "table_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.1836,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_meals",
+        "kind": "table_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.2379,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_claims",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.1909,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_learning",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.1999,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_owner",
+        "kind": "table_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.2772,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "ns_effective",
+        "kind": "table_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.2555,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "mt_sneha_score",
+        "kind": "structured_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.454,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Meridian_Employee_Training.csv",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "mt_e102_course",
+        "kind": "identifier_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.4207,
+        "strategy": "exact_id+semantic+identifier_followup",
+        "selected_files": [
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Meridian_Employee_Training.csv",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "mt_vikram_dept",
+        "kind": "structured_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.619,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "Meridian_Employee_Training.csv",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "lb_c102_score",
+        "kind": "identifier_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.4663,
+        "strategy": "exact_id+semantic+identifier_followup",
+        "selected_files": [
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "lb_cedar_battery",
+        "kind": "cross_record",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.3521,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "lb_pass_mark",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.2672,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Meridian_Employee_Training.csv",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "aq_leave",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.255,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Meridian_Employee_Training.csv",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "aq_case_314",
+        "kind": "identifier_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.4456,
+        "strategy": "exact_id+semantic+identifier_followup",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Meridian_Employee_Training.csv",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "aq_harborlight_warranty",
+        "kind": "cross_record",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.3176,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Meridian_Employee_Training.csv",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "aq_warehouse_remote",
+        "kind": "policy_lookup",
+        "answerable": true,
+        "hit": true,
+        "no_context": false,
+        "nearest_distance": 0.3638,
+        "strategy": "semantic+identifier_followup",
+        "selected_files": [
+          "AsterQuay_Operations_Handbook.pdf",
+          "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "Meridian_Employee_Training.csv",
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "un_unknown_employee",
+        "kind": "unanswerable_identifier",
+        "answerable": false,
+        "hit": false,
+        "no_context": true,
+        "nearest_distance": null,
+        "strategy": "exact_id_not_found",
+        "selected_files": []
+      },
+      {
+        "id": "un_unknown_case",
+        "kind": "unanswerable_identifier",
+        "answerable": false,
+        "hit": false,
+        "no_context": true,
+        "nearest_distance": null,
+        "strategy": "exact_id_not_found",
+        "selected_files": []
+      },
+      {
+        "id": "un_ceo_salary",
+        "kind": "unanswerable",
+        "answerable": false,
+        "hit": false,
+        "no_context": false,
+        "nearest_distance": 0.5233,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      },
+      {
+        "id": "un_stock_price",
+        "kind": "unanswerable",
+        "answerable": false,
+        "hit": false,
+        "no_context": false,
+        "nearest_distance": 0.6703,
+        "strategy": "semantic",
+        "selected_files": [
+          "Northstar_Technologies_Company_Policy_Sample.pdf"
+        ]
+      }
+    ]
+  }
+}

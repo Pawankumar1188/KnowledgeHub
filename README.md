@@ -15,7 +15,7 @@ Frontend Deployed - https://knowledgehub-zanp.onrender.com/
 - Ingests PDF, CSV, JSON, XLSX, DOCX and TXT files (up to 10 MB) with page, row, sheet, JSON-path, paragraph/table or line locators.
 - Embeds with local Ollama `qwen3-embedding:4b` (2,560 dimensions) into a cosine-distance ChromaDB collection. The original MiniLM collection is kept as a legacy option.
 - Generates answers and verifies evidence with Groq `openai/gpt-oss-20b`. Local Ollama generation (`llama3.2:3b`) is an explicit manual option.
-- Retrieves up to 10 candidates and keeps up to 6 complete chunks within a 14,000-character budget.
+- Retrieves up to 10 candidates and keeps up to 6 complete chunks within a 14,000-character budget. Record identifiers in the question (for example `MS-E104`) are also searched exactly; if none of them occurs in any document, the question is answered with an abstention without calling the model. Identifiers found in the strongest evidence are followed up once each (at most 2), so a linked fact in another record can be reached.
 - Requires `[S#]` citations, extracts atomic claims and verifies each against its cited evidence. Unsupported claims are removed; answers with no supported claim fail closed.
 - Rejects empty, oversized, control-character and obvious grounding-bypass questions.
 - Adds a request ID to every response and logs one structured JSON line per request, without question or document text.
@@ -242,7 +242,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest tests -q
 ```
 
-**Latest result: 77 passed in 17.47 s** (Python 3.11.5, Windows). The suite uses temporary directories and a temporary auth database and needs no network, Ollama or Groq. The frontend production build (`npm run build`) also passes.
+**Latest result: 82 passed in 9.77 s** (Python 3.11.5, Windows). The suite uses temporary directories and a temporary auth database and needs no network, Ollama or Groq. The frontend production build (`npm run build`) also passes.
 
 `tests/phase*_*.py` are live or manual scripts that pytest does not collect. They need local models, and some need a Groq key. For example:
 
@@ -258,6 +258,21 @@ python evaluate_final_stack.py
 ```
 
 The recorded run (`reports/final_stack_retrieval_only.json`) is retrieval-only: 6 documents, 10 chunks, Qwen3 output dimension 2,560, source hit rate 1.0. Generation and verification were not run, so end-to-end answer quality for the Groq stack is unmeasured. The full run spaces Groq requests by `GROQ_MIN_REQUEST_INTERVAL_SECONDS` (default 3) and stops with a partial report on HTTP 429.
+
+Retrieval-only evaluation on the local knowledge base (four fictional sample documents, 24 questions in `tests/fixtures/knowledge_base_gold.json`; reads the active collection, no Groq calls):
+
+```powershell
+python evaluate_knowledge_base.py
+```
+
+Recorded run (`reports/knowledge_base_retrieval.json`), previous settings (5 candidates, 5 contexts, no exact or follow-up search) against current settings:
+
+| Measure | Previous | Current |
+|---|---|---|
+| Expected evidence in context (20 answerable) | 20/20 | 20/20 |
+| Unanswerable questions with no context passed to the model (4) | 0/4 | 2/4 |
+
+The two newly refused questions name identifiers that occur in no document. The two without identifiers still reach the model, which must abstain. Nearest cosine distances overlap (answerable up to 0.619, unanswerable from 0.523), so no distance cut-off is set: any value would also drop real answers. The set is small, and every answerable case was already found before the change.
 
 Historical prompt comparison (`reports/prompt_comparison.*`), measured on the earlier MiniLM + Ollama stack, 8 questions:
 
@@ -310,7 +325,7 @@ The folder contains secrets and private data that must never be submitted: `.env
 - The prompt-injection filter is pattern-based and not comprehensive.
 - Claim verification uses the same provider as generation; a verifier verdict is not independent proof.
 - Evaluations are small and synthetic. End-to-end quality of the Groq stack has not been measured.
-- Cross-document retrieval can miss evidence; multi-hop retrieval is off by default.
+- Cross-document retrieval can still miss evidence: follow-up searches only follow record identifiers, not names. Questions without identifiers have no early refusal, because cosine distances of answerable and unanswerable questions overlap.
 - Not supported or not reliable: scanned-PDF OCR, merged-cell tables, charts and images, spreadsheet formulas, deeply nested JSON, whole-document summaries, advanced numerical aggregation.
 - Groq rate limits or empty model responses return a 503; the log category (for example `provider_rate_limited` or `provider_empty_response`) shows which.
 - `data/` is not backed up by anything in this repository.

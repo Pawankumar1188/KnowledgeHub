@@ -1,0 +1,30 @@
+{
+  "version": "knowledge-base-gold-v1",
+  "description": "Retrieval gold set for the four fictional sample documents in the local knowledge base. A case passes when a selected context comes from expected_file and contains expected_text (case and whitespace insensitive). Unanswerable cases have no expected evidence.",
+  "cases": [
+    {"id": "ns_hours", "kind": "policy_lookup", "question": "What are the standard working hours at Northstar?", "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf", "expected_text": "9:30 AM to 6:00 PM"},
+    {"id": "ns_remote_days", "kind": "policy_lookup", "question": "How many days per week can a Northstar employee work from home?", "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf", "expected_text": "up to two days per workweek"},
+    {"id": "ns_remote_notice", "kind": "policy_lookup", "question": "How far in advance must a remote work day be requested?", "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf", "expected_text": "48 hours"},
+    {"id": "ns_mfa", "kind": "policy_lookup", "question": "Is multi-factor authentication required for the VPN?", "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf", "expected_text": "Multi-factor authentication (MFA) is mandatory"},
+    {"id": "ns_metro_hotel", "kind": "table_lookup", "question": "What is the hotel reimbursement limit per night in metro cities?", "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf", "expected_text": "INR 6,500"},
+    {"id": "ns_meals", "kind": "table_lookup", "question": "How much can be reimbursed for meals during approved overnight travel?", "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf", "expected_text": "INR 1,200"},
+    {"id": "ns_claims", "kind": "policy_lookup", "question": "When must travel expense claims be submitted?", "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf", "expected_text": "30 calendar days"},
+    {"id": "ns_learning", "kind": "policy_lookup", "question": "What is the annual learning reimbursement cap?", "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf", "expected_text": "15,000"},
+    {"id": "ns_owner", "kind": "table_lookup", "question": "Who owns the Northstar policy manual?", "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf", "expected_text": "People Operations"},
+    {"id": "ns_effective", "kind": "table_lookup", "question": "From what date is the Northstar policy effective?", "expected_file": "Northstar_Technologies_Company_Policy_Sample.pdf", "expected_text": "1 October 2026"},
+    {"id": "mt_sneha_score", "kind": "structured_lookup", "question": "What was Sneha Patel's assessment score?", "expected_file": "Meridian_Employee_Training.csv", "expected_text": "assessment_score: 710"},
+    {"id": "mt_e102_course", "kind": "identifier_lookup", "question": "Which training course did MS-E102 take, and did they pass?", "expected_file": "Meridian_Employee_Training.csv", "expected_text": "SQL Fundamentals"},
+    {"id": "mt_vikram_dept", "kind": "structured_lookup", "question": "Which department is Vikram Rao in?", "expected_file": "Meridian_Employee_Training.csv", "expected_text": "department: Cloud Operations"},
+    {"id": "lb_c102_score", "kind": "identifier_lookup", "question": "What score did candidate LB-C102 get?", "expected_file": "LumenBridge_Enterprise_Test_Dossier.pdf", "expected_text": "648"},
+    {"id": "lb_cedar_battery", "kind": "cross_record", "question": "What is the battery life of the device assigned to Project Cedar?", "expected_file": "LumenBridge_Enterprise_Test_Dossier.pdf", "expected_text": "19 hours"},
+    {"id": "lb_pass_mark", "kind": "policy_lookup", "question": "What is the passing score for the Cloud Operations Fundamentals assessment?", "expected_file": "LumenBridge_Enterprise_Test_Dossier.pdf", "expected_text": "700 out of 1,000"},
+    {"id": "aq_leave", "kind": "policy_lookup", "question": "How many days of paid annual leave do permanent AsterQuay employees receive?", "expected_file": "AsterQuay_Operations_Handbook.pdf", "expected_text": "18 days of paid annual leave"},
+    {"id": "aq_case_314", "kind": "identifier_lookup", "question": "Who handled service desk case AQ-314 and how long did it take to resolve?", "expected_file": "AsterQuay_Operations_Handbook.pdf", "expected_text": "resolved in 3 hours"},
+    {"id": "aq_harborlight_warranty", "kind": "cross_record", "question": "What is the warranty of the device used in Project Harborlight?", "expected_file": "AsterQuay_Operations_Handbook.pdf", "expected_text": "warranty of 30 months"},
+    {"id": "aq_warehouse_remote", "kind": "policy_lookup", "question": "Can AsterQuay warehouse operators work remotely?", "expected_file": "AsterQuay_Operations_Handbook.pdf", "expected_text": "not eligible for remote working"},
+    {"id": "un_unknown_employee", "kind": "unanswerable_identifier", "question": "What is employee MS-E999's assessment score?", "expected_file": null, "expected_text": null},
+    {"id": "un_unknown_case", "kind": "unanswerable_identifier", "question": "What is the status of service desk case AQ-999?", "expected_file": null, "expected_text": null},
+    {"id": "un_ceo_salary", "kind": "unanswerable", "question": "What is the CEO's annual salary?", "expected_file": null, "expected_text": null},
+    {"id": "un_stock_price", "kind": "unanswerable", "question": "What is the company's share price today?", "expected_file": null, "expected_text": null}
+  ]
+}
