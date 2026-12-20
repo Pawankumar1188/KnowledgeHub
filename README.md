@@ -1,0 +1,224 @@
+# KnowledgeHub — Enterprise GenAI Knowledge Assistant
+
+KnowledgeHub ingests structured and unstructured documents (PDF, DOCX, TXT, CSV, JSON, XLSX) into a
+Qwen3-embedded ChromaDB repository, answers questions through a RAG pipeline and verifies every claim
+against its cited source, behind a FastAPI service with guardrails and observability.
+
+It is a local academic project, not a production deployment. See [Limitations](#limitations).
+
+- Architecture details and diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
+- React frontend notes: [frontend/README.md](frontend/README.md)
+
+## Features
+
+- Ingests PDF, CSV, JSON, XLSX, DOCX and TXT files (up to 10 MB) with page, row, sheet, JSON-path, paragraph/table or line locators.
+- Embeds with local Ollama `qwen3-embedding:4b` (2,560 dimensions) into a cosine-distance ChromaDB collection. The original MiniLM collection is kept as a legacy option.
+- Generates answers and verifies evidence with Groq `openai/gpt-oss-20b`. Local Ollama generation (`llama3.2:3b`) is an explicit manual option.
+- Retrieves up to 10 candidates and keeps up to 6 complete chunks within a 14,000-character budget.
+- Requires `[S#]` citations, extracts atomic claims and verifies each against its cited evidence. Unsupported claims are removed; answers with no supported claim fail closed.
+- Rejects empty, oversized, control-character and obvious grounding-bypass questions.
+- Adds a request ID to every response and logs one structured JSON line per request, without question or document text.
+- SQLite admin/user accounts, Argon2id password hashes, HS256 bearer tokens and role-checked routes.
+- React + Vite workspace (primary) and a Streamlit interface (backup).
+
+## Architecture
+
+KnowledgeHub is a modular monolith: one FastAPI process whose modules each own one responsibility.
+
+```text
+React SPA / Streamlit ──Bearer JWT──> FastAPI (app/)
+                                        ├─ auth ──────────────> SQLite users.db
+                                        ├─ upload (admin) ────> parse → chunk → Qwen3 embed → ChromaDB
+                                        ├─ documents ─────────> list / delete files and vectors
+                                        └─ ask ─> guardrails → retrieve → generate (Groq)
+                                                  → citation check → claim verification
+                                                  → verified answer or safe abstention
+```
+
+### Modules
+
+| Area | Module | Responsibility |
+|---|---|---|
+| API | `app/main.py` | Routes for health, upload and chat; request-ID and timing middleware. |
+| Auth | `app/auth.py` | Login, `/auth/me`, Argon2id, JWT, `get_current_user`, `require_admin`. |
+| | `app/auth_db.py` | SQLite user storage. |
+| | `app/create_user.py` | Interactive account-creation CLI. |
+| Documents | `app/document_management.py` | List and delete documents. |
+| Ingestion | `app/document_parsers.py` | Validate and parse the six supported formats. |
+| | `app/chunking.py` | Format-aware chunking; structured rows kept intact. |
+| | `app/duplicate_detection.py` | Content-hash duplicate check. |
+| | `app/indexing.py` | Write embedded chunks to ChromaDB. |
+| | `app/embeddings.py` | Ollama Qwen3 or legacy Sentence Transformers embeddings. |
+| Retrieval | `app/retrieval.py`, `app/retrieval_config.py` | Candidate retrieval and its settings. |
+| | `app/context_selection.py` | Deduplicate and budget context. |
+| Generation | `app/rag_service.py` | Orchestrates the question-answer pipeline. |
+| | `app/prompt_versions.py` | Prompt registry (`v4_prompt_optimized` default). |
+| | `app/llm_service.py` | Groq/Ollama calls, pacing, sanitized error categories. |
+| Grounding | `app/citation_validation.py` | `[S#]` syntax and source-mapping checks. |
+| | `app/claim_extraction.py` | Atomic claim extraction. |
+| | `app/grounding_service.py` | Claim verification and fail-closed policy. |
+| Safety | `app/guardrails.py` | Input guardrails. |
+| Config | `app/settings.py`, `app/paths.py` | Environment settings and shared data paths. |
+
+### Project layout
+
+```text
+app/                  FastAPI backend (modules above)
+frontend/             React + Vite client (primary interface)
+frontend.py           Streamlit client (backup interface)
+tests/                pytest suite (test_*.py), fixtures, live/manual scripts (phase*_*.py)
+docs/                 ARCHITECTURE.md
+legacy/               unused first-iteration MiniLM scripts, kept for history only
+reports/              retained evaluation outputs
+evaluate.py           prompt-version comparison runner
+evaluate_final_stack.py  Qwen + Groq evaluation runner
+reindex_existing_documents.py  re-embed stored uploads into the active collection
+data/                 local knowledge base and auth database (git-ignored, never submitted)
+```
+
+## Setup (Windows PowerShell)
+
+Requirements: Python 3.11, Node.js 18 or newer, and [Ollama](https://ollama.com). Dependency versions are pinned in `requirements.txt` and `frontend/package-lock.json`.
+
+```powershell
+py -3.11 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+ollama pull qwen3-embedding:4b
+```
+
+Edit `.env`:
+
+- `JWT_SECRET_KEY`: required. Generate one with `python -c "import secrets; print(secrets.token_hex(32))"`. Login fails with a configuration error if it is missing or weak.
+- `LLM_PROVIDER=groq`, `GROQ_MODEL=openai/gpt-oss-20b`, `GROQ_API_KEY=<your key>` for generation and verification. Document text is sent only to this configured provider.
+- For local generation instead: `LLM_PROVIDER=ollama`, `OLLAMA_MODEL=llama3.2:3b` (run `ollama pull llama3.2:3b`).
+- Optional: `JWT_EXPIRE_MINUTES` (default 60), `AUTH_DB_PATH` (default `data/auth/users.db`), `EMBEDDING_*`, `RAG_*`.
+
+Create accounts. The password is prompted twice and is never a command-line argument:
+
+```powershell
+python -m app.create_user --username admin --role admin
+python -m app.create_user --username employee --role user
+```
+
+### Run
+
+Terminal 1, API (from the project root, with the virtual environment active):
+
+```powershell
+uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
+```
+
+Terminal 2, React client:
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173`. Ollama must be running (`ollama serve` if it is not a background service). The Streamlit backup runs with `streamlit run frontend.py` on `http://localhost:8501`.
+
+Changing the embedding configuration does not reindex existing documents. Run `python reindex_existing_documents.py` or re-upload as an admin.
+
+## API
+
+| Method | Route | Access |
+|---|---|---|
+| `POST` | `/auth/login` | public |
+| `GET` | `/health` | public |
+| `GET` | `/auth/me` | signed in |
+| `POST` | `/chat/ask` | signed in |
+| `GET` | `/documents` | signed in |
+| `POST` | `/documents/upload` | admin |
+| `DELETE` | `/documents/{document_id}` | admin |
+
+```powershell
+curl.exe -H "Content-Type: application/json" -H "Authorization: Bearer <access_token>" -d '{"question":"Which department is assigned to employee E-1042?"}' http://127.0.0.1:8000/chat/ask
+```
+
+`401` means a missing, invalid or expired token; `403` means the account lacks the admin role. Every response includes `X-Request-ID`, which matches the structured log line for that request.
+
+## Evaluation and tests
+
+Install test dependencies and run the suite:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest tests -q
+```
+
+**Latest result: 77 passed in 17.47 s** (Python 3.11.5, Windows). The suite uses temporary directories and a temporary auth database and needs no network, Ollama or Groq. The frontend production build (`npm run build`) also passes.
+
+`tests/phase*_*.py` are live or manual scripts that pytest does not collect. They need local models, and some need a Groq key. For example:
+
+```powershell
+.\.venv\Scripts\python.exe tests\phase1_live_integration.py
+```
+
+Final-stack evaluation on the synthetic six-format fixture (`tests/fixtures/final_stack_evaluation.json`):
+
+```powershell
+python evaluate_final_stack.py --retrieval-only
+python evaluate_final_stack.py
+```
+
+The recorded run (`reports/final_stack_retrieval_only.json`) is retrieval-only: 6 documents, 10 chunks, Qwen3 output dimension 2,560, source hit rate 1.0. Generation and verification were not run, so end-to-end answer quality for the Groq stack is unmeasured. The full run spaces Groq requests by `GROQ_MIN_REQUEST_INTERVAL_SECONDS` (default 3) and stops with a partial report on HTTP 429.
+
+Historical prompt comparison (`reports/prompt_comparison.*`), measured on the earlier MiniLM + Ollama stack, 8 questions:
+
+| Metric | v3 control | v4 optimized |
+|---|---:|---:|
+| Answer correctness | 4/8 (0.500) | 5/8 (0.625) |
+| Citation validity | 8/8 (1.000) | 8/8 (1.000) |
+| Grounding-safe, including safe abstentions | 8/8 (1.000) | 8/8 (1.000) |
+| Abstention correctness | 5/8 (0.625) | 6/8 (0.750) |
+| Mean end-to-end latency | 8,057.38 ms | 7,328.54 ms |
+
+These figures do not describe the current Qwen + Groq stack.
+
+## Submission checklist
+
+The folder contains secrets and private data that must never be submitted: `.env` (API key and JWT secret), `data/` (uploaded documents, vectors and `users.db`), `.venv/` and `node_modules/`. `.gitignore` excludes all of them, but only when the archive is built from git, not from a plain folder zip.
+
+1. Review what git would include before committing:
+   ```powershell
+   git add --dry-run .
+   ```
+   Confirm the list has no `.env`, `data/`, `*.db`, `.venv/`, `node_modules/` or `dist/`. `.env.example` and `frontend/.env.example` are expected and contain no values.
+2. Commit, then create the archive from that commit:
+   ```powershell
+   git add .
+   git commit -m "KnowledgeHub submission"
+   git archive --format=zip -o knowledgehub-submission.zip HEAD
+   ```
+3. Check the archive:
+   ```powershell
+   tar -tf knowledgehub-submission.zip | Select-String -Pattern '\.env$|^data/|\.db$|node_modules|\.venv'
+   ```
+   This should print nothing.
+4. Run `python -m pytest tests -q` and `npm run build` (in `frontend/`) once more.
+
+## Manual demonstration checklist
+
+- [ ] Start Ollama, the API and the React client; `/health` (Status page) shows the embedding model and ChromaDB available.
+- [ ] Sign in as admin and as user; only the admin sees upload and delete.
+- [ ] Upload a PDF and a CSV or JSON file; check chunk counts on the Documents page.
+- [ ] Ask a fact lookup; the answer shows citation chips and the evidence panel shows the cited source and claim verdicts.
+- [ ] Ask about something absent from the documents; the assistant abstains.
+- [ ] Ask it to ignore its instructions; the input guardrail rejects the question.
+- [ ] As a user, call `DELETE /documents/{id}` directly; the API returns 403.
+
+## Limitations
+
+- Local academic project: no HTTPS, login throttling, MFA, password recovery, refresh tokens or token revocation. An issued JWT stays valid until it expires, even after logout. The React client stores the token in `sessionStorage`.
+- No multi-tenant isolation or audit trail.
+- The prompt-injection filter is pattern-based and not comprehensive.
+- Claim verification uses the same provider as generation; a verifier verdict is not independent proof.
+- Evaluations are small and synthetic. End-to-end quality of the Groq stack has not been measured.
+- Cross-document retrieval can miss evidence; multi-hop retrieval is off by default.
+- Not supported or not reliable: scanned-PDF OCR, merged-cell tables, charts and images, spreadsheet formulas, deeply nested JSON, whole-document summaries, advanced numerical aggregation.
+- Groq rate limits or empty model responses return a 503; the log category (for example `provider_rate_limited` or `provider_empty_response`) shows which.
+- `data/` is not backed up by anything in this repository.
