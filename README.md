@@ -4,7 +4,8 @@ KnowledgeHub ingests structured and unstructured documents (PDF, DOCX, TXT, CSV,
 Qwen3-embedded ChromaDB repository, answers questions through a RAG pipeline and verifies every claim
 against its cited source, behind a FastAPI service with guardrails and observability.
 
-It is a local academic project, not a production deployment. See [Limitations](#limitations).
+Frontend Deployed - https://knowledgehub-zanp.onrender.com/
+
 
 - Architecture details and diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - React frontend notes: [frontend/README.md](frontend/README.md)
