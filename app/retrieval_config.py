@@ -10,7 +10,8 @@ class RetrievalConfig:
     relevance_cutoff: float | None = None  # cosine distance for active collection
     max_context_chars: int = 14000
     hybrid_enabled: bool = False
-    max_multihop_iterations: int = 0
+    max_multihop_iterations: int = 2
+    exact_id_search: bool = True
     version: str = "format_chunks_v2"
 
     def __post_init__(self):
@@ -30,10 +31,11 @@ def get_retrieval_config():
     if cutoff is None:
         cutoff = optional_float("RAG_L2_CUTOFF")  # legacy setting name
     return RetrievalConfig(
-        candidate_count=int(os.getenv("RAG_CANDIDATE_COUNT", "5")),
-        final_context_count=int(os.getenv("RAG_CONTEXT_COUNT", "5")),
+        candidate_count=int(os.getenv("RAG_CANDIDATE_COUNT", "10")),
+        final_context_count=int(os.getenv("RAG_CONTEXT_COUNT", "6")),
         relevance_cutoff=cutoff,
         max_context_chars=int(os.getenv("RAG_MAX_CONTEXT_CHARS", "14000")),
         hybrid_enabled=os.getenv("RAG_HYBRID", "false").lower() == "true",
-        max_multihop_iterations=int(os.getenv("RAG_MAX_HOPS", "0")),
+        max_multihop_iterations=int(os.getenv("RAG_MAX_HOPS", "2")),
+        exact_id_search=os.getenv("RAG_EXACT_ID_SEARCH", "true").lower() == "true",
     )

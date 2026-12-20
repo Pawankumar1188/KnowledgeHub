@@ -106,11 +106,14 @@ def answer_question(question: str, prompt_version: str | None = None):
         label = f"S{i}"
 
         locator = format_source_locator(metadata)
+        # The section heading tells the model which part of a long document the excerpt is from.
+        section = str(metadata.get("section") or "").strip()
         context_parts.append(
             f"[{label}]\n"
             f"Filename: {metadata['filename']}\n"
             f"Source: {locator}\n"
-            f"Content: {text}"
+            + (f"Section: {section}\n" if section else "")
+            + f"Content: {text}"
         )
 
         sources.append({
