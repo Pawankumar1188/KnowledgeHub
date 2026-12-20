@@ -224,4 +224,5 @@ sequenceDiagram
   synthetic six-format fixture (`--retrieval-only` skips generation); `evaluate_knowledge_base.py` runs a
   24-question retrieval-only check against the local knowledge base.
 - Results are kept in `reports/`. The final-stack run measured retrieval only (source hit rate 1.0 on 6
-  synthetic documents); end-to-end answer quality for Groq has not been measured.
+  synthetic documents). `evaluate_end_to_end.py` ran eight questions on the local knowledge base through
+  Groq: 8/8 correct, 17 provider requests (see the README for details and limits).

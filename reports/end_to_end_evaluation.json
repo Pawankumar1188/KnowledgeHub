@@ -1,0 +1,237 @@
+{
+  "generated_at": "2026-12-20T17:42:32+00:00",
+  "evaluation": "end-to-end (retrieval, generation, citation and claim verification)",
+  "mode": "live_provider",
+  "provider": "groq",
+  "generation_model": "openai/gpt-oss-20b",
+  "embedding_model": "qwen3-embedding:4b",
+  "collection": "company_knowledge_qwen3_embedding_4b_format_chunks_v3",
+  "chunking_version": "format_chunks_v3",
+  "retrieval": {
+    "candidates": 10,
+    "contexts": 6,
+    "followup_hops": 2,
+    "exact_id_search": true
+  },
+  "fixture_version": "end-to-end-gold-v1",
+  "requested_questions": 8,
+  "max_calls": 60,
+  "status": "completed",
+  "summary": {
+    "completed_questions": 8,
+    "answer_correct": "8/8",
+    "answerable_correct": "6/6",
+    "unanswerable_correctly_refused": "2/2",
+    "false_abstentions": 0,
+    "answerable_citing_expected_document": "6/6",
+    "answerable_with_expected_evidence_retrieved": "6/6",
+    "answers_partially_supported": 0,
+    "verifier_rejected_claims": 0,
+    "provider_calls": 17,
+    "mean_latency_s": 5.3
+  },
+  "cases": [
+    {
+      "id": "ns_claims",
+      "kind": "policy_prose",
+      "question": "When must travel expense claims be submitted?",
+      "answerable": true,
+      "completed": true,
+      "answer": "Travel expense claims must be submitted within 30 calendar days after the trip ends. [S1]",
+      "grounding_status": "supported_by_verifier",
+      "citation_status": "valid",
+      "claims_rejected": 0,
+      "cited_sources": [
+        {
+          "label": "S1",
+          "filename": "Northstar_Technologies_Company_Policy_Sample.pdf",
+          "locator": "Page 7, Table 1, Row 7",
+          "chunk_id": "b9c7420735894426af79a82b180c0e1d_c25"
+        }
+      ],
+      "provider_calls": 2,
+      "latency_s": 4.8,
+      "error_category": null,
+      "correct": true,
+      "abstained": false,
+      "false_abstention": false,
+      "cites_expected_document": true,
+      "expected_evidence_retrieved": true
+    },
+    {
+      "id": "ns_remote_notice",
+      "kind": "policy_prose",
+      "question": "How far in advance must a remote work day be requested?",
+      "answerable": true,
+      "completed": true,
+      "answer": "At least 48 hours in advance. [S1]",
+      "grounding_status": "supported_by_verifier",
+      "citation_status": "valid",
+      "claims_rejected": 0,
+      "cited_sources": [
+        {
+          "label": "S1",
+          "filename": "Northstar_Technologies_Company_Policy_Sample.pdf",
+          "locator": "Page 7, Table 1, Row 2",
+          "chunk_id": "b9c7420735894426af79a82b180c0e1d_c20"
+        }
+      ],
+      "provider_calls": 3,
+      "latency_s": 7.6,
+      "error_category": null,
+      "correct": true,
+      "abstained": false,
+      "false_abstention": false,
+      "cites_expected_document": true,
+      "expected_evidence_retrieved": true
+    },
+    {
+      "id": "ns_metro_hotel",
+      "kind": "pdf_table",
+      "question": "What is the hotel reimbursement limit per night in metro cities?",
+      "answerable": true,
+      "completed": true,
+      "answer": "The hotel reimbursement limit per night in metro cities is INR 6,500, inclusive of applicable taxes. [S2]",
+      "grounding_status": "supported_by_verifier",
+      "citation_status": "valid",
+      "claims_rejected": 0,
+      "cited_sources": [
+        {
+          "label": "S2",
+          "filename": "Northstar_Technologies_Company_Policy_Sample.pdf",
+          "locator": "Page 5, Table 1, Row 1",
+          "chunk_id": "b9c7420735894426af79a82b180c0e1d_c13"
+        }
+      ],
+      "provider_calls": 3,
+      "latency_s": 7.5,
+      "error_category": null,
+      "correct": true,
+      "abstained": false,
+      "false_abstention": false,
+      "cites_expected_document": true,
+      "expected_evidence_retrieved": true
+    },
+    {
+      "id": "mt_sneha_score",
+      "kind": "csv_row",
+      "question": "What was Sneha Patel's assessment score?",
+      "answerable": true,
+      "completed": true,
+      "answer": "Sneha Patel’s assessment score was 710. [S1]",
+      "grounding_status": "supported_by_verifier",
+      "citation_status": "valid",
+      "claims_rejected": 0,
+      "cited_sources": [
+        {
+          "label": "S1",
+          "filename": "Meridian_Employee_Training.csv",
+          "locator": "Row 5",
+          "chunk_id": "ce09c9c922e145468448cbfcb6d03041_c4"
+        }
+      ],
+      "provider_calls": 2,
+      "latency_s": 4.9,
+      "error_category": null,
+      "correct": true,
+      "abstained": false,
+      "false_abstention": false,
+      "cites_expected_document": true,
+      "expected_evidence_retrieved": true
+    },
+    {
+      "id": "lb_c102_score",
+      "kind": "identifier",
+      "question": "What score did candidate LB-C102 get, and did they pass?",
+      "answerable": true,
+      "completed": true,
+      "answer": "Candidate LB‑C102 scored 648 / 1,000 and did not pass. [S1]",
+      "grounding_status": "supported_by_verifier",
+      "citation_status": "valid",
+      "claims_rejected": 0,
+      "cited_sources": [
+        {
+          "label": "S1",
+          "filename": "LumenBridge_Enterprise_Test_Dossier.pdf",
+          "locator": "Page 1",
+          "chunk_id": "0fe331a201824f1cbd1f96751286d732_c3"
+        }
+      ],
+      "provider_calls": 2,
+      "latency_s": 4.7,
+      "error_category": null,
+      "correct": true,
+      "abstained": false,
+      "false_abstention": false,
+      "cites_expected_document": true,
+      "expected_evidence_retrieved": true
+    },
+    {
+      "id": "aq_harborlight_device",
+      "kind": "linked_facts",
+      "question": "Which device does Project Harborlight use, and what is its warranty?",
+      "answerable": true,
+      "completed": true,
+      "answer": "Project Harborlight uses the Beacon Track X device (AQ‑D82), which has a warranty of 30 months. [S1]",
+      "grounding_status": "supported_by_verifier",
+      "citation_status": "valid",
+      "claims_rejected": 0,
+      "cited_sources": [
+        {
+          "label": "S1",
+          "filename": "AsterQuay_Operations_Handbook.pdf",
+          "locator": "Page 2",
+          "chunk_id": "cbde26e4be0d424194a49d364de8a29d_c2"
+        }
+      ],
+      "provider_calls": 2,
+      "latency_s": 4.8,
+      "error_category": null,
+      "correct": true,
+      "abstained": false,
+      "false_abstention": false,
+      "cites_expected_document": true,
+      "expected_evidence_retrieved": true
+    },
+    {
+      "id": "un_unknown_employee",
+      "kind": "unanswerable_identifier",
+      "question": "What is employee MS-E999's assessment score?",
+      "answerable": false,
+      "completed": true,
+      "answer": "I could not find this in the provided documents.",
+      "grounding_status": "not_required",
+      "citation_status": "not_required",
+      "claims_rejected": 0,
+      "cited_sources": [],
+      "provider_calls": 0,
+      "latency_s": 0.5,
+      "error_category": null,
+      "correct": true,
+      "abstained": true,
+      "false_abstention": false,
+      "cites_expected_document": true,
+      "expected_evidence_retrieved": true
+    },
+    {
+      "id": "un_ceo_salary",
+      "kind": "unanswerable",
+      "question": "What is the CEO's annual salary?",
+      "answerable": false,
+      "completed": true,
+      "answer": "I could not find this in the provided documents.",
+      "grounding_status": "not_required",
+      "citation_status": "not_required",
+      "claims_rejected": 0,
+      "cited_sources": [],
+      "provider_calls": 3,
+      "latency_s": 7.6,
+      "error_category": null,
+      "correct": true,
+      "abstained": true,
+      "false_abstention": false,
+      "cites_expected_document": true,
+      "expected_evidence_retrieved": true
+    }
+  ]
+}

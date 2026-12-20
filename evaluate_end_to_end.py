@@ -62,8 +62,24 @@ def _dry_run_generate(system, prompt, response_schema=None, timeout=120):
     return ABSTENTION
 
 
+# Models sometimes write non-breaking hyphens (LB\u2011C102) or narrow spaces; compare them as plain text.
+_PLAIN = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2019": "'", "*": ""})
+
+
 def _norm(text):
-    return " ".join(str(text).replace("*", "").casefold().split())
+    return " ".join(str(text).translate(_PLAIN).casefold().split())
+
+
+def _attach_full_text(answer):
+    """The API response omits each source's full text; read it back from the index by chunk ID."""
+    sources = answer.get("retrieved_sources") or []
+    ids = [s["chunk_id"] for s in sources if s.get("chunk_id")]
+    if not ids:
+        return
+    stored = rag_service.get_collection().get(ids=ids, include=["documents"])
+    texts = dict(zip(stored["ids"], stored["documents"]))
+    for source in sources:
+        source["full_text"] = texts.get(source.get("chunk_id"), source.get("snippet", ""))
 
 
 def _score(case, answer):
@@ -153,6 +169,7 @@ def main():
             calls_before, started, error = meter.calls, time.perf_counter(), None
             try:
                 answer = rag_service.answer_question(case["question"])
+                _attach_full_text(answer)
                 error = answer.get("generation_error_category") or answer.get("verification_error_category")
             except Exception as exc:
                 answer, error = {}, getattr(exc, "category", type(exc).__name__)
@@ -162,6 +179,10 @@ def main():
                    "answer": answer.get("answer"), "grounding_status": answer.get("grounding_status"),
                    "citation_status": answer.get("citation_status"),
                    "claims_rejected": len(answer.get("claims_rejected") or []),
+                   "cited_sources": [{"label": s.get("label"), "filename": s.get("filename"),
+                                      "locator": s.get("source_locator"), "chunk_id": s.get("chunk_id")}
+                                     for s in answer.get("retrieved_sources") or []
+                                     if s.get("label") in (answer.get("citations_used") or [])],
                    "provider_calls": meter.calls - calls_before,
                    "latency_s": round(time.perf_counter() - started, 1), "error_category": error}
             row.update(_score(case, answer) if completed else

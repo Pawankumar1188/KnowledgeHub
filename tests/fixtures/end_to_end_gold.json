@@ -11,7 +11,7 @@
     {"id": "mt_sneha_score", "kind": "csv_row", "question": "What was Sneha Patel's assessment score?",
      "expected_facts": [["710"]], "expected_file": "Meridian_Employee_Training.csv"},
     {"id": "lb_c102_score", "kind": "identifier", "question": "What score did candidate LB-C102 get, and did they pass?",
-     "expected_facts": [["648"], ["fail"]], "expected_file": "LumenBridge_Enterprise_Test_Dossier.pdf"},
+     "expected_facts": [["648"], ["fail", "did not pass", "not passed"]], "expected_file": "LumenBridge_Enterprise_Test_Dossier.pdf"},
     {"id": "aq_harborlight_device", "kind": "linked_facts", "question": "Which device does Project Harborlight use, and what is its warranty?",
      "expected_facts": [["Beacon Track X"], ["30 months"]], "expected_file": "AsterQuay_Operations_Handbook.pdf"},
     {"id": "un_unknown_employee", "kind": "unanswerable_identifier", "question": "What is employee MS-E999's assessment score?",

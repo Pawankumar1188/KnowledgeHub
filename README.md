@@ -242,7 +242,7 @@ python -m pip install -r requirements-dev.txt
 python -m pytest tests -q
 ```
 
-**Latest result: 89 passed in 10.38 s** (Python 3.11.5, Windows). The suite uses temporary directories and a temporary auth database and needs no network, Ollama or Groq. The frontend production build (`npm run build`) also passes.
+**Latest result: 90 passed in 10.34 s** (Python 3.11.5, Windows). The suite uses temporary directories and a temporary auth database and needs no network, Ollama or Groq. The frontend production build (`npm run build`) also passes.
 
 `tests/phase*_*.py` are live or manual scripts that pytest does not collect. They need local models, and some need a Groq key. For example:
 
@@ -257,7 +257,7 @@ python evaluate_final_stack.py --retrieval-only
 python evaluate_final_stack.py
 ```
 
-The recorded run (`reports/final_stack_retrieval_only.json`) is retrieval-only: 6 documents, 10 chunks, Qwen3 output dimension 2,560, source hit rate 1.0. Generation and verification were not run, so end-to-end answer quality for the Groq stack is unmeasured. The full run spaces Groq requests by `GROQ_MIN_REQUEST_INTERVAL_SECONDS` (default 3) and stops with a partial report on HTTP 429.
+The recorded run (`reports/final_stack_retrieval_only.json`) is retrieval-only: 6 documents, 10 chunks, Qwen3 output dimension 2,560, source hit rate 1.0. Generation and verification were not run on that fixture; the eight-question end-to-end run below covers the Groq stack. The full run spaces Groq requests by `GROQ_MIN_REQUEST_INTERVAL_SECONDS` (default 3) and stops with a partial report on HTTP 429.
 
 Retrieval-only evaluation on the local knowledge base (four fictional sample documents, 24 questions in `tests/fixtures/knowledge_base_gold.json`; reads the active collection, no Groq calls):
 
@@ -283,7 +283,18 @@ python evaluate_end_to_end.py --dry-run
 python evaluate_end_to_end.py
 ```
 
-Its report is written to `reports/end_to_end_evaluation.json`; no result has been recorded yet.
+Recorded run (`reports/end_to_end_evaluation.json`): Groq `openai/gpt-oss-20b`, chunking `format_chunks_v3`, 10 candidates / 6 contexts, exact-ID search and identifier follow-up on.
+
+| Measure | Result |
+|---|---|
+| Correct answers | 8/8 (answerable 6/6, unanswerable correctly refused 2/2) |
+| False abstentions | 0 |
+| Answers citing the expected document | 6/6 |
+| Claims rejected by the verifier | 0 |
+| Provider requests | 17 (the unknown-identifier question used none) |
+| Mean latency per question | 5.3 s |
+
+An earlier run of the same questions gave the same answers but scored 7/8: the answer "scored 648 / 1,000 and did not pass" was counted wrong because the checker only accepted the word "fail". "did not pass" was added as an accepted wording after that review. Eight questions are too few to estimate accuracy in general; this run shows the current pipeline working end to end on each question type, not a benchmark result.
 
 Historical prompt comparison (`reports/prompt_comparison.*`), measured on the earlier MiniLM + Ollama stack, 8 questions:
 
@@ -335,7 +346,7 @@ The folder contains secrets and private data that must never be submitted: `.env
 - No multi-tenant isolation or audit trail.
 - The prompt-injection filter is pattern-based and not comprehensive.
 - Claim verification uses the same provider as generation; a verifier verdict is not independent proof.
-- Evaluations are small and synthetic. End-to-end quality of the Groq stack has not been measured.
+- Evaluations are small and synthetic. The end-to-end run of the Groq stack covers only eight questions.
 - Cross-document retrieval can still miss evidence: follow-up searches only follow record identifiers, not names. Questions without identifiers have no early refusal, because cosine distances of answerable and unanswerable questions overlap.
 - Not supported or not reliable: scanned-PDF OCR, merged-cell tables, charts and images, spreadsheet formulas, deeply nested JSON, whole-document summaries, advanced numerical aggregation.
 - Groq rate limits or empty model responses return a 503; the log category (for example `provider_rate_limited` or `provider_empty_response`) shows which.

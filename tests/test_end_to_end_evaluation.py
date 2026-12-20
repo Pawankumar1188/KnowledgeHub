@@ -35,3 +35,10 @@ def test_meter_caps_calls_and_counts_rate_limits():
     with pytest.raises(RuntimeError):
         meter("s", "p")
     assert meter.rate_limited == 1 and meter.calls == 1
+
+
+def test_unicode_hyphens_and_alternative_wording_match():
+    case = {"expected_file": "dossier.pdf", "expected_facts": [["648"], ["fail", "did not pass"]]}
+    result = _score(case, answer("Candidate LB\u2011C102 scored 648 and did not pass [S1].",
+                                 cited_file="dossier.pdf", evidence="LB-C102 score 648 FAIL"))
+    assert result["correct"]
