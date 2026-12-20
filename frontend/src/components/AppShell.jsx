@@ -4,7 +4,7 @@ import { Activity, BookOpenText, Boxes, Info, LayoutGrid, LogOut, Menu, MessageS
 import { useAuth } from '../context/AuthContext'
 import { api } from '../services/api'
 import Brand from './Brand'
-import { DEMO_MODE } from '../demo/demoMode'
+import { isDemo } from '../demo/demoMode'
 
 export const NAVIGATION = [
   { name: 'Overview', path: '/app', icon: LayoutGrid },
@@ -85,7 +85,7 @@ export default function AppShell() {
             <span className="avatar avatar-sm" title={user?.username}>{initial}</span>
           </div>
         </header>
-        {DEMO_MODE && (
+        {isDemo() && (
           <div className="demo-banner" role="note">
             <Info size={16} />
             <span><b>Demo mode.</b> Fictional sample documents and scripted answers; no backend is connected. Run KnowledgeHub locally to use your own documents.</span>

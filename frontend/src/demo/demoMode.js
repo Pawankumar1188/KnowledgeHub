@@ -1,5 +1,16 @@
-/** True only in builds made with VITE_DEMO_MODE=true: the app then uses sample data, not the API. */
-export const DEMO_MODE = import.meta.env.VITE_DEMO_MODE === 'true'
+/**
+ * The demo is a per-tab choice made on the login page ("Explore the demo"). While it is on, API calls
+ * are answered with fictional sample data from demoApi.js instead of the FastAPI backend.
+ */
+const FLAG = 'knowledgehub.demo'
+
+export function isDemo() {
+  try { return sessionStorage.getItem(FLAG) === '1' } catch { return false }
+}
+
+export function setDemo(on) {
+  try { if (on) sessionStorage.setItem(FLAG, '1'); else sessionStorage.removeItem(FLAG) } catch { /* storage unavailable */ }
+}
 
 /** The questions the demo can answer, as [question, hint]; answers live in demoApi.js. */
 export const DEMO_SUGGESTIONS = [

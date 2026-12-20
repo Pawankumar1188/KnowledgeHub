@@ -1,11 +1,11 @@
-import { DEMO_MODE } from '../demo/demoMode'
+import { isDemo } from '../demo/demoMode'
 
 const BASE = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/$/, '')
 export class ApiError extends Error {
   constructor(message, status, requestId, detail) { super(message); this.status = status; this.requestId = requestId; this.detail = detail }
 }
 export async function api(path, { token, timeout = 30000, ...options } = {}) {
-  if (DEMO_MODE) {
+  if (isDemo()) {
     const { demoApi } = await import('../demo/demoApi')
     return demoApi(path, options)
   }
@@ -30,7 +30,7 @@ export async function api(path, { token, timeout = 30000, ...options } = {}) {
     if (payload === null) {
       // A static host answers /api routes with its HTML page when no backend is connected.
       const html = (response.headers.get('content-type') || '').includes('text/html')
-      throw new ApiError(html ? 'No API is connected to this site. Run the FastAPI backend locally to sign in.'
+      throw new ApiError(html ? 'No API is connected to this site. Run the FastAPI backend to sign in, or explore the demo.'
         : 'The service returned an invalid response.', response.status)
     }
     return payload

@@ -1,6 +1,6 @@
 /**
- * Demo-mode responses for builds made with VITE_DEMO_MODE=true (for example a static preview
- * hosted without the FastAPI backend). Everything here is fictional sample data for the company
+ * Demo responses, used after "Explore the demo" on the login page, so the workspace can be explored
+ * without the FastAPI backend (for example on a static host). Everything here is fictional sample data for the company
  * "Brightwater Analytics". Response shapes mirror the real API so every page renders as it would.
  */
 import { ApiError } from '../services/api'
