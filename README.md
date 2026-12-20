@@ -10,6 +10,33 @@ Frontend Deployed - https://knowledgehub-zanp.onrender.com/
 - Architecture details and diagrams: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - React frontend notes: [frontend/README.md](frontend/README.md)
 
+## Screenshots
+
+Captured from the project running locally (FastAPI + Ollama + Groq) on the fictional sample documents.
+
+**Verified answer.** Each sentence cites its source (`S1`, `S2`); the evidence panel shows the checked claims and the exact document passage.
+
+![Ask Your Docs: an answer whose evidence checks passed, with the cited policy passage](docs/screenshots/chat-policy-check.png)
+
+**Unsupported claims are removed.** For a three-part question, three claims were verified and one was removed; the answer says what could not be verified instead of guessing.
+
+![Ask Your Docs: a partially verified answer with one removed claim and table-row sources](docs/screenshots/chat-partially-verified.png)
+
+**Evidence panel.** Retrieved and cited sources with file, page and table row.
+
+![Ask Your Docs: evidence panel listing the cited source and its passage](docs/screenshots/chat-evidence-panel.png)
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/landing.png" alt="KnowledgeHub landing page"></td>
+    <td width="50%"><img src="docs/screenshots/login.png" alt="Sign-in page with password login and demo workspace option"></td>
+  </tr>
+  <tr>
+    <td align="center">Landing page</td>
+    <td align="center">Sign-in, with a read-only demo workspace option</td>
+  </tr>
+</table>
+
 ## Features
 
 - Ingests PDF, CSV, JSON, XLSX, DOCX and TXT files (up to 10 MB) with page, row, sheet, JSON-path, paragraph/table or line locators.
