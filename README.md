@@ -314,17 +314,6 @@ Recorded run (`reports/end_to_end_evaluation.json`): Groq `openai/gpt-oss-20b`, 
 
 An earlier run of the same questions gave the same answers but scored 7/8: the answer "scored 648 / 1,000 and did not pass" was counted wrong because the checker only accepted the word "fail". "did not pass" was added as an accepted wording after that review. Eight questions are too few to estimate accuracy in general; this run shows the current pipeline working end to end on each question type, not a benchmark result.
 
-Historical prompt comparison (`reports/prompt_comparison.*`), measured on the earlier MiniLM + Ollama stack, 8 questions:
-
-| Metric | v3 control | v4 optimized |
-|---|---:|---:|
-| Answer correctness | 4/8 (0.500) | 5/8 (0.625) |
-| Citation validity | 8/8 (1.000) | 8/8 (1.000) |
-| Grounding-safe, including safe abstentions | 8/8 (1.000) | 8/8 (1.000) |
-| Abstention correctness | 5/8 (0.625) | 6/8 (0.750) |
-| Mean end-to-end latency | 8,057.38 ms | 7,328.54 ms |
-
-These figures do not describe the current Qwen + Groq stack.
 
 ## Submission checklist
 
